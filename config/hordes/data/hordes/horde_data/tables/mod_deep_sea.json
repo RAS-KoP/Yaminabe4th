@@ -1,0 +1,109 @@
+[
+  {
+    "entity": "scgextra:fish_folk",
+    "weight": 30,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "earthmobsmod:bouldering_drowned",
+    "weight": 28,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "earthmobsmod:lobber_drowned",
+    "weight": 28,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "goetyhostility:sunken_skeleton",
+    "weight": 28,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "goetyhostility:hostile_wavewhisperer",
+    "weight": 24,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "opposing_force:terror",
+    "weight": 18,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:turtleman",
+    "weight": 24,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "scguns:finforcer",
+    "weight": 24,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "grimoireofgaia:cecaelia",
+    "weight": 20,
+    "first_day": 33,
+    "last_day": 0
+  },
+  {
+    "entity": "grimoireofgaia:siren",
+    "weight": 18,
+    "first_day": 40,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:tentacliator",
+    "weight": 20,
+    "first_day": 48,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:salmonsaur",
+    "weight": 14,
+    "first_day": 72,
+    "last_day": 0
+  },
+  {
+    "entity": "grimoireofgaia:sharko",
+    "weight": 12,
+    "first_day": 89,
+    "last_day": 0,
+    "max_spawns": 3
+  },
+  {
+    "entity": "scgextra:lion_fish",
+    "weight": 4,
+    "first_day": 315,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "scgextra:pufficus",
+    "weight": 4,
+    "first_day": 315,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "scgextra:guardian_statue",
+    "weight": 2,
+    "first_day": 516,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "scgextra:armored_whale",
+    "weight": 1,
+    "first_day": 675,
+    "last_day": 0,
+    "max_spawns": 1
+  }
+]

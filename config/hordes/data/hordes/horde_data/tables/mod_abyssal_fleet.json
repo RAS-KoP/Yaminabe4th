@@ -1,0 +1,126 @@
+[
+  {
+    "entity": "shincolle_kai:destroyer_akatsuki_mob",
+    "weight": 18,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "shincolle_kai:destroyer_hibiki_mob",
+    "weight": 18,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "shincolle_kai:destroyer_ikazuchi_mob",
+    "weight": 18,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "shincolle_kai:destroyer_inazuma_mob",
+    "weight": 18,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "shincolle_kai:ss_ro500_mob",
+    "weight": 15,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "shincolle_kai:ss_u511_mob",
+    "weight": 15,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "shincolle_kai:destroyer_shimakaze_mob",
+    "weight": 14,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "shincolle_kai:cl_tatsuta_mob",
+    "weight": 12,
+    "first_day": 224,
+    "last_day": 0
+  },
+  {
+    "entity": "shincolle_kai:cl_tenryuu_mob",
+    "weight": 12,
+    "first_day": 224,
+    "last_day": 0
+  },
+  {
+    "entity": "shincolle_kai:ca_atago_mob",
+    "weight": 6,
+    "first_day": 315,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "shincolle_kai:ca_takao_mob",
+    "weight": 6,
+    "first_day": 315,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "shincolle_kai:bb_haruna_mob",
+    "weight": 3,
+    "first_day": 449,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "shincolle_kai:bb_hiei_mob",
+    "weight": 3,
+    "first_day": 449,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "shincolle_kai:bb_kirishima_mob",
+    "weight": 3,
+    "first_day": 449,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "shincolle_kai:bb_kongou_mob",
+    "weight": 3,
+    "first_day": 449,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "shincolle_kai:bb_nagato_mob",
+    "weight": 2,
+    "first_day": 566,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "shincolle_kai:cv_akagi_mob",
+    "weight": 1,
+    "first_day": 675,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "shincolle_kai:cv_kaga_mob",
+    "weight": 1,
+    "first_day": 675,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "shincolle_kai:bb_yamato_mob",
+    "weight": 1,
+    "first_day": 767,
+    "last_day": 0,
+    "max_spawns": 1
+  }
+]

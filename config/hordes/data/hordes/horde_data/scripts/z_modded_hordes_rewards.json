@@ -1,0 +1,501 @@
+[
+  {
+    "function": "hordes:add_reward_command",
+    "value": "give @s invmod:rift_flux 1",
+    "conditions": [
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:day",
+          "value": 10
+        }
+      }
+    ]
+  },
+  {
+    "function": "hordes:add_reward_command",
+    "value": "give @s invmod:rift_flux 2",
+    "conditions": [
+      {
+        "name": "hordes:day",
+        "value": 10
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:day",
+          "value": 21
+        }
+      }
+    ]
+  },
+  {
+    "function": "hordes:add_reward_command",
+    "value": "give @s invmod:rift_flux 3",
+    "conditions": [
+      {
+        "name": "hordes:day",
+        "value": 21
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:day",
+          "value": 33
+        }
+      }
+    ]
+  },
+  {
+    "function": "hordes:add_reward_command",
+    "value": "give @s invmod:rift_flux 4",
+    "conditions": [
+      {
+        "name": "hordes:day",
+        "value": 33
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:day",
+          "value": 45
+        }
+      }
+    ]
+  },
+  {
+    "function": "hordes:add_reward_command",
+    "value": "give @s invmod:rift_flux 5",
+    "conditions": [
+      {
+        "name": "hordes:day",
+        "value": 45
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:day",
+          "value": 58
+        }
+      }
+    ]
+  },
+  {
+    "function": "hordes:add_reward_command",
+    "value": "give @s invmod:rift_flux 6",
+    "conditions": [
+      {
+        "name": "hordes:day",
+        "value": 58
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:day",
+          "value": 72
+        }
+      }
+    ]
+  },
+  {
+    "function": "hordes:add_reward_command",
+    "value": "give @s invmod:rift_flux 7",
+    "conditions": [
+      {
+        "name": "hordes:day",
+        "value": 72
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:day",
+          "value": 86
+        }
+      }
+    ]
+  },
+  {
+    "function": "hordes:add_reward_command",
+    "value": "give @s invmod:rift_flux 8",
+    "conditions": [
+      {
+        "name": "hordes:day",
+        "value": 86
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:day",
+          "value": 102
+        }
+      }
+    ]
+  },
+  {
+    "function": "hordes:add_reward_command",
+    "value": "give @s invmod:rift_flux 9",
+    "conditions": [
+      {
+        "name": "hordes:day",
+        "value": 102
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:day",
+          "value": 118
+        }
+      }
+    ]
+  },
+  {
+    "function": "hordes:add_reward_command",
+    "value": "give @s invmod:rift_flux 10",
+    "conditions": [
+      {
+        "name": "hordes:day",
+        "value": 118
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:day",
+          "value": 135
+        }
+      }
+    ]
+  },
+  {
+    "function": "hordes:add_reward_command",
+    "value": "give @s invmod:rift_flux 11",
+    "conditions": [
+      {
+        "name": "hordes:day",
+        "value": 135
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:day",
+          "value": 153
+        }
+      }
+    ]
+  },
+  {
+    "function": "hordes:add_reward_command",
+    "value": "give @s invmod:rift_flux 12",
+    "conditions": [
+      {
+        "name": "hordes:day",
+        "value": 153
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:day",
+          "value": 173
+        }
+      }
+    ]
+  },
+  {
+    "function": "hordes:add_reward_command",
+    "value": "give @s invmod:rift_flux 13",
+    "conditions": [
+      {
+        "name": "hordes:day",
+        "value": 173
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:day",
+          "value": 193
+        }
+      }
+    ]
+  },
+  {
+    "function": "hordes:add_reward_command",
+    "value": "give @s invmod:rift_flux 14",
+    "conditions": [
+      {
+        "name": "hordes:day",
+        "value": 193
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:day",
+          "value": 215
+        }
+      }
+    ]
+  },
+  {
+    "function": "hordes:add_reward_command",
+    "value": "give @s invmod:rift_flux 15",
+    "conditions": [
+      {
+        "name": "hordes:day",
+        "value": 215
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:day",
+          "value": 238
+        }
+      }
+    ]
+  },
+  {
+    "function": "hordes:add_reward_command",
+    "value": "give @s invmod:rift_flux 16",
+    "conditions": [
+      {
+        "name": "hordes:day",
+        "value": 238
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:day",
+          "value": 262
+        }
+      }
+    ]
+  },
+  {
+    "function": "hordes:add_reward_command",
+    "value": "give @s invmod:rift_flux 17",
+    "conditions": [
+      {
+        "name": "hordes:day",
+        "value": 262
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:day",
+          "value": 288
+        }
+      }
+    ]
+  },
+  {
+    "function": "hordes:add_reward_command",
+    "value": "give @s invmod:rift_flux 18",
+    "conditions": [
+      {
+        "name": "hordes:day",
+        "value": 288
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:day",
+          "value": 315
+        }
+      }
+    ]
+  },
+  {
+    "function": "hordes:add_reward_command",
+    "value": "give @s invmod:rift_flux 19",
+    "conditions": [
+      {
+        "name": "hordes:day",
+        "value": 315
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:day",
+          "value": 344
+        }
+      }
+    ]
+  },
+  {
+    "function": "hordes:add_reward_command",
+    "value": "give @s invmod:rift_flux 20",
+    "conditions": [
+      {
+        "name": "hordes:day",
+        "value": 344
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:day",
+          "value": 375
+        }
+      }
+    ]
+  },
+  {
+    "function": "hordes:add_reward_command",
+    "value": "give @s invmod:rift_flux 21",
+    "conditions": [
+      {
+        "name": "hordes:day",
+        "value": 375
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:day",
+          "value": 407
+        }
+      }
+    ]
+  },
+  {
+    "function": "hordes:add_reward_command",
+    "value": "give @s invmod:rift_flux 22",
+    "conditions": [
+      {
+        "name": "hordes:day",
+        "value": 407
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:day",
+          "value": 442
+        }
+      }
+    ]
+  },
+  {
+    "function": "hordes:add_reward_command",
+    "value": "give @s invmod:rift_flux 23",
+    "conditions": [
+      {
+        "name": "hordes:day",
+        "value": 442
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:day",
+          "value": 478
+        }
+      }
+    ]
+  },
+  {
+    "function": "hordes:add_reward_command",
+    "value": "give @s invmod:rift_flux 24",
+    "conditions": [
+      {
+        "name": "hordes:day",
+        "value": 478
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:day",
+          "value": 516
+        }
+      }
+    ]
+  },
+  {
+    "function": "hordes:add_reward_command",
+    "value": "give @s invmod:rift_flux 25",
+    "conditions": [
+      {
+        "name": "hordes:day",
+        "value": 516
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:day",
+          "value": 557
+        }
+      }
+    ]
+  },
+  {
+    "function": "hordes:add_reward_command",
+    "value": "give @s invmod:rift_flux 26",
+    "conditions": [
+      {
+        "name": "hordes:day",
+        "value": 557
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:day",
+          "value": 600
+        }
+      }
+    ]
+  },
+  {
+    "function": "hordes:add_reward_command",
+    "value": "give @s invmod:rift_flux 27",
+    "conditions": [
+      {
+        "name": "hordes:day",
+        "value": 600
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:day",
+          "value": 646
+        }
+      }
+    ]
+  },
+  {
+    "function": "hordes:add_reward_command",
+    "value": "give @s invmod:rift_flux 28",
+    "conditions": [
+      {
+        "name": "hordes:day",
+        "value": 646
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:day",
+          "value": 694
+        }
+      }
+    ]
+  },
+  {
+    "function": "hordes:add_reward_command",
+    "value": "give @s invmod:rift_flux 29",
+    "conditions": [
+      {
+        "name": "hordes:day",
+        "value": 694
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:day",
+          "value": 746
+        }
+      }
+    ]
+  },
+  {
+    "function": "hordes:add_reward_command",
+    "value": "give @s invmod:rift_flux 30",
+    "conditions": [
+      {
+        "name": "hordes:day",
+        "value": 746
+      }
+    ]
+  }
+]

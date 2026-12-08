@@ -1,0 +1,150 @@
+[
+  {
+    "entity": "grimoireofgaia:goblin_feral",
+    "weight": 30,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "grimoireofgaia:goblin",
+    "weight": 24,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "grimoireofgaia:werecat",
+    "weight": 20,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "opposing_force:skyvern",
+    "weight": 20,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "grimoireofgaia:creep",
+    "weight": 18,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "grimoireofgaia:hunter",
+    "weight": 18,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "grimoireofgaia:orc",
+    "weight": 22,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "grimoireofgaia:oni",
+    "weight": 20,
+    "first_day": 33,
+    "last_day": 0
+  },
+  {
+    "entity": "grimoireofgaia:gryphon",
+    "weight": 18,
+    "first_day": 33,
+    "last_day": 0
+  },
+  {
+    "entity": "grimoireofgaia:mimic",
+    "weight": 16,
+    "first_day": 33,
+    "last_day": 0
+  },
+  {
+    "entity": "iceandfire:cockatrice",
+    "weight": 20,
+    "first_day": 40,
+    "last_day": 0
+  },
+  {
+    "entity": "iceandfire:deathworm",
+    "weight": 16,
+    "first_day": 63,
+    "last_day": 0
+  },
+  {
+    "entity": "opposing_force:rambler",
+    "weight": 14,
+    "first_day": 72,
+    "last_day": 0
+  },
+  {
+    "entity": "grimoireofgaia:minotaurus",
+    "weight": 10,
+    "first_day": 89,
+    "last_day": 0,
+    "max_spawns": 3
+  },
+  {
+    "entity": "grimoireofgaia:naga",
+    "weight": 10,
+    "first_day": 89,
+    "last_day": 0,
+    "max_spawns": 3
+  },
+  {
+    "entity": "opposing_force:guzzler",
+    "weight": 6,
+    "first_day": 139,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "grimoireofgaia:minotaur",
+    "weight": 5,
+    "first_day": 185,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "iceandfire:cyclops",
+    "weight": 3,
+    "first_day": 267,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "iceandfire:hydra",
+    "weight": 2,
+    "first_day": 388,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "iceandfire:gorgon",
+    "weight": 1,
+    "first_day": 449,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "iceandfire:fire_dragon",
+    "weight": 1,
+    "first_day": 646,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "iceandfire:ice_dragon",
+    "weight": 1,
+    "first_day": 646,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "iceandfire:lightning_dragon",
+    "weight": 1,
+    "first_day": 646,
+    "last_day": 0,
+    "max_spawns": 1
+  }
+]

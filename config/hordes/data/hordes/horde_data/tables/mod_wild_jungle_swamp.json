@@ -1,0 +1,152 @@
+[
+  {
+    "entity": "goetyhostility:jungle_zombie",
+    "weight": 28,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "goetyhostility:mossy_skeleton",
+    "weight": 28,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "opposing_force:frowzy",
+    "weight": 26,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "opposing_force:slug",
+    "weight": 26,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "opposing_force:tart",
+    "weight": 26,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "earthmobsmod:tropical_slime",
+    "weight": 24,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "earthmobsmod:zombified_rabbit",
+    "weight": 24,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:crypt_slime",
+    "weight": 24,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:hostile_black_wolf",
+    "weight": 24,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "goetyhostility:tropical_slime",
+    "weight": 24,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "goetyhostility:hostile_whisperer",
+    "weight": 22,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "earthmobsmod:viler_witch",
+    "weight": 18,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "grimoireofgaia:werecat",
+    "weight": 18,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:muck_wraith",
+    "weight": 22,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "grimoireofgaia:mummy",
+    "weight": 16,
+    "first_day": 19,
+    "last_day": 0
+  },
+  {
+    "entity": "grimoireofgaia:sludge_girl",
+    "weight": 20,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "opposing_force:rambler",
+    "weight": 14,
+    "first_day": 72,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:mossy_necromancer",
+    "weight": 14,
+    "first_day": 80,
+    "last_day": 0
+  },
+  {
+    "entity": "grimoireofgaia:gelatinous_slime",
+    "weight": 10,
+    "first_day": 80,
+    "last_day": 0,
+    "max_spawns": 3
+  },
+  {
+    "entity": "grimoireofgaia:naga",
+    "weight": 10,
+    "first_day": 89,
+    "last_day": 0,
+    "max_spawns": 3
+  },
+  {
+    "entity": "goetyhostility:hostile_leapleaf",
+    "weight": 8,
+    "first_day": 98,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "mutantmore:mutant_jungle_zombie",
+    "weight": 6,
+    "first_day": 128,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "opposing_force:guzzler",
+    "weight": 6,
+    "first_day": 139,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "mutantmore:mutant_husk",
+    "weight": 3,
+    "first_day": 267,
+    "last_day": 0,
+    "max_spawns": 1
+  }
+]

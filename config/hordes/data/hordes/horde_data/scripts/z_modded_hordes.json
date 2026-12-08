@@ -1,0 +1,112 @@
+[
+  {
+    "function": "hordes:set_spawntable",
+    "value": [
+      "hordes:default",
+      "hordes:skeletons",
+      "hordes:illagers",
+      "hordes:mixed_mobs",
+      "hordes:mod_undead_legion",
+      "hordes:mod_illager_crusade",
+      "hordes:mod_dark_cult",
+      "hordes:mod_nether_inferno",
+      "hordes:mod_ender_void",
+      "hordes:mod_arachnid_insect_swarm",
+      "hordes:mod_clockwork_cog_army",
+      "hordes:mod_trench_military",
+      "hordes:mod_wrecker_raiders",
+      "hordes:mod_macabre_flesh_swarm",
+      "hordes:mod_macabre_eldritch_horrors",
+      "hordes:mod_mythical_beasts",
+      "hordes:mod_dread_frost",
+      "hordes:mod_wild_jungle_swamp",
+      "hordes:mod_sky_airborne",
+      "hordes:mod_deep_sea",
+      "hordes:mod_abyssal_fleet",
+      "hordes:mod_mutant_titans",
+      "hordes:mod_mixed_fantasy_chaos",
+      "hordes:mod_mixed_gunfire_iron",
+      "hordes:mod_mixed_nightmare_horror",
+      "hordes:mod_mixed_all_stars_light",
+      "hordes:mod_mixed_all_stars_apocalypse"
+    ],
+    "conditions": [
+
+    ]
+  },
+  {
+    "function": "hordes:multiple",
+    "value": [
+      {
+        "function": "hordes:set_spawntable",
+        "value": [
+          "hordes:drowned",
+          "hordes:mod_ocean_abyss",
+          "hordes:mod_deep_sea",
+          "hordes:mod_abyssal_fleet"
+        ],
+        "conditions": [
+
+        ]
+      },
+      {
+        "function": "hordes:set_spawn_type",
+        "value": "prefer_water",
+        "conditions": [
+
+        ]
+      }
+    ],
+    "conditions": [
+      {
+        "name": "hordes:biome",
+        "value": "#minecraft:is_ocean"
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:biome",
+          "value": [
+            "minecraft:frozen_ocean",
+            "minecraft:deep_frozen_ocean"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "function": "hordes:set_spawn_amount",
+    "value": 10,
+    "conditions": []
+  },
+  {
+    "function": "hordes:set_spawn_amount",
+    "value": 15,
+    "conditions": [
+      {
+        "name": "hordes:day",
+        "value": 50
+      }
+    ]
+  },
+  {
+    "function": "hordes:set_spawn_amount",
+    "value": 20,
+    "conditions": [
+      {
+        "name": "hordes:day",
+        "value": 120
+      }
+    ]
+  },
+  {
+    "function": "hordes:set_spawn_amount",
+    "value": 25,
+    "conditions": [
+      {
+        "name": "hordes:day",
+        "value": 240
+      }
+    ]
+  }
+]

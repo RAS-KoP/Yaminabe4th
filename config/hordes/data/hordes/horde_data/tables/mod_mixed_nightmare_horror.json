@@ -1,0 +1,338 @@
+[
+  {
+    "entity": "goety:frayed",
+    "weight": 22,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:loose_night",
+    "weight": 20,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:player_corpse",
+    "weight": 18,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "minecraft:zombie",
+    "weight": 18,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:haunted_armor",
+    "weight": 16,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:crawler_night",
+    "weight": 22,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:wraith",
+    "weight": 20,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:bone_spider",
+    "weight": 18,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:heretic",
+    "weight": 18,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:goresayer",
+    "weight": 18,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:reaper",
+    "weight": 16,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:mauler",
+    "weight": 16,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "minecraft:husk",
+    "weight": 16,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:hollow",
+    "weight": 14,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "ec_ad:sculkraptor",
+    "weight": 16,
+    "first_day": 19,
+    "last_day": 0
+  },
+  {
+    "entity": "iceandfire:dread_ghoul",
+    "weight": 18,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:flayer_night",
+    "weight": 18,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:gorebat_night",
+    "weight": 18,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:gorehound_night",
+    "weight": 18,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:skelmouth_night",
+    "weight": 18,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:bloody_eagle",
+    "weight": 16,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:mouthbreather_night",
+    "weight": 16,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "minecraft:cave_spider",
+    "weight": 16,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "opposing_force:dicer",
+    "weight": 14,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "minecraft:creeper",
+    "weight": 10,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "minecraft:phantom",
+    "weight": 14,
+    "first_day": 33,
+    "last_day": 0
+  },
+  {
+    "entity": "minecraft:vex",
+    "weight": 14,
+    "first_day": 33,
+    "last_day": 0
+  },
+  {
+    "entity": "iceandfire:ghost",
+    "weight": 18,
+    "first_day": 40,
+    "last_day": 0
+  },
+  {
+    "entity": "grimoireofgaia:deathword",
+    "weight": 16,
+    "first_day": 40,
+    "last_day": 0
+  },
+  {
+    "entity": "minecraft:enderman",
+    "weight": 12,
+    "first_day": 40,
+    "last_day": 0
+  },
+  {
+    "entity": "minecraft:wither_skeleton",
+    "weight": 14,
+    "first_day": 48,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:fingercrawler",
+    "weight": 12,
+    "first_day": 48,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:shadow",
+    "weight": 12,
+    "first_day": 48,
+    "last_day": 0
+  },
+  {
+    "entity": "iceandfire:dread_scuttler",
+    "weight": 16,
+    "first_day": 63,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:gruehl",
+    "weight": 10,
+    "first_day": 72,
+    "last_day": 0
+  },
+  {
+    "entity": "grimoireofgaia:banshee",
+    "weight": 10,
+    "first_day": 98,
+    "last_day": 0,
+    "max_spawns": 3
+  },
+  {
+    "entity": "grimoireofgaia:flesh_lich",
+    "weight": 8,
+    "first_day": 108,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "goety:brood_mother",
+    "weight": 4,
+    "first_day": 128,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "macabre:scalper_night",
+    "weight": 4,
+    "first_day": 173,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "macabre:kusozu_fetus",
+    "weight": 2,
+    "first_day": 197,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "macabre:spitter_night",
+    "weight": 4,
+    "first_day": 238,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "mutantmore:mutant_phantom",
+    "weight": 3,
+    "first_day": 238,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "macabre:limbsplitter_night",
+    "weight": 3,
+    "first_day": 267,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "mutantmore:mutant_husk",
+    "weight": 3,
+    "first_day": 267,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "goety:wight",
+    "weight": 3,
+    "first_day": 283,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "macabre:massiveeye_night",
+    "weight": 3,
+    "first_day": 283,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "macabre:marrow_night",
+    "weight": 2,
+    "first_day": 407,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "macabre:giant_night",
+    "weight": 2,
+    "first_day": 470,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "goety:apostle",
+    "weight": 1,
+    "first_day": 493,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "macabre:brainhemoth_night",
+    "weight": 1,
+    "first_day": 541,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "ec_ad:sculksaur",
+    "weight": 1,
+    "first_day": 566,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "macabre:tantrum",
+    "weight": 1,
+    "first_day": 566,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "minecraft:warden",
+    "weight": 1,
+    "first_day": 591,
+    "last_day": 0,
+    "max_spawns": 1
+  }
+]

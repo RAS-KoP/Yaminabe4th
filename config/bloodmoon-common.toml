@@ -1,0 +1,33 @@
+
+["Blood Moon Configuration"]
+	#Chance for blood moon to occur each night (0.0 - 1.0)
+	#Range: 0.0 ~ 1.0
+	bloodMoonChance = 0.05
+	#Multiplier for mob spawns during blood moon
+	#Range: 1 ~ 10
+	mobSpawnMultiplier = 4
+	#Show chat message when blood moon starts
+	showChatMessage = true
+	#Custom chat message shown when a blood moon starts (supports § color codes)
+	chatMessage = "§cThe Bloodmoon is rising..."
+	#Prevent sleeping during blood moon
+	preventSleeping = true
+	#Custom message shown when attempting to sleep during a blood moon (supports § color codes)
+	sleepMessage = "§cYou don't feel tired enough to sleep..."
+
+["Visual Effects"]
+	#Enable the red fog and moon tint during blood moon
+	enableVisualEffects = true
+	#Red component of the fog/moon color (0.0 - 1.0)
+	#Range: 0.0 ~ 1.0
+	fogRed = 0.5
+	#Green component of the fog/moon color (0.0 - 1.0)
+	#Range: 0.0 ~ 1.0
+	fogGreen = 0.1
+	#Blue component of the fog/moon color (0.0 - 1.0)
+	#Range: 0.0 ~ 1.0
+	fogBlue = 0.1
+	#Blend factor (0.0 = no custom color, 1.0 = fully custom color)
+	#Range: 0.0 ~ 1.0
+	fogBlendFactor = 1.0
+

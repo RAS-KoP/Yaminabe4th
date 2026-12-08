@@ -1,0 +1,13 @@
+name = "Raised"
+filename = "raised-forge-1.20.1-6.0.2.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "a6f77e0b11c3ab46fe13782f4a74bb8faffe67f3"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8951287
+project-id = 570368

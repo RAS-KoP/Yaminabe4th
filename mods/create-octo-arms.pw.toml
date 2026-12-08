@@ -1,0 +1,13 @@
+name = "Create: Octo Arms"
+filename = "octo-arms-1.8.0-mc1.20.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "1055707c811de7a1aecc9c26f1de8f2e5d6fc625"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9510304
+project-id = 1741356

@@ -1,0 +1,3 @@
+#Swap owner right-click and sneak-right-click actions on ships
+swapShipClicks = false
+

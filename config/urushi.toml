@@ -1,0 +1,41 @@
+
+["block settings"]
+	#max height of Japanese Timber Bamboo
+	"max height(1～2147483647)" = 10
+	#open and close Shojis, Fusumas, and Glass Sliding Door instantly
+	"instantry open and close sliding doors(true/false)" = false
+	#Play the sound of Wind Bell
+	"play wind bell sound(true/false)" = true
+	#disable Salty Sand Generation
+	"disable changing Sand to Salty Sand (true/false)" = false
+
+["item settings"]
+	#max Reiryoku amount of Magatama
+	"magatama(1～2147483647)" = 5600
+	#disable displaying block element on item toolchip
+	"disable displaying block element(true/false)" = false
+	#indicate furigana when the language setting is Japanese
+	"indicate furigana(true/false)" = true
+
+["blockentity settings"]
+	#half number of square icons of Shichirin
+	"Shichirin icon(1～2147483647)" = 6
+	#cooking difficulty by using Shichirin (small number : severe)
+	"Shichirin cooking difficulty(1～2147483647)" = 2000
+
+["entity settings"]
+	#increase the player walking spped by 16% so that you can place blocks comfortably
+	"walking speed(true/false)" = true
+
+["particle settings"]
+	#amount of falling leaf particles
+	"falling leaf(1～100)" = 50
+	#amount of falling sakura particles
+	"falling sakura(1～100)" = 60
+
+["world settings"]
+	#probability of kakuriyo portal generation (large number : rare)
+	"kakuriyo portal(1～2147483647)" = 65
+	#Send a message when you use old version
+	"version message (true/false)" = true
+

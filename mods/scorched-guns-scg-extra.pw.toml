@@ -1,0 +1,13 @@
+name = "Scorched Guns: Extra"
+filename = "scgextra-forge-4.1.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "c6defc614991299c8425191eb6e6dff6866fe69b"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9730558
+project-id = 1514866

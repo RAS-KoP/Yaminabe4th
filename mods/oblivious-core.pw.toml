@@ -1,0 +1,13 @@
+name = "Oblivious Core"
+filename = "oblivious-forge-0.2.9.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "7c8490e1efb8188e2103fa56056bbfa9fd688201"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9113045
+project-id = 1323310

@@ -1,0 +1,99 @@
+[
+  {
+    "entity": "goety:watchling",
+    "weight": 32,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:snareling",
+    "weight": 30,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:blastling",
+    "weight": 26,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "ec_ad:guardian_minion",
+    "weight": 24,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "ec_ad:sculkraptor",
+    "weight": 24,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "grimoireofgaia:ender_eye",
+    "weight": 20,
+    "first_day": 40,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:end_dweller",
+    "weight": 18,
+    "first_day": 48,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:anomaly",
+    "weight": 14,
+    "first_day": 63,
+    "last_day": 0
+  },
+  {
+    "entity": "grimoireofgaia:behender",
+    "weight": 10,
+    "first_day": 98,
+    "last_day": 0,
+    "max_spawns": 3
+  },
+  {
+    "entity": "scgextra:end_stone_crab",
+    "weight": 6,
+    "first_day": 197,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "scgextra:end_scorpion",
+    "weight": 4,
+    "first_day": 283,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "goety:endersent",
+    "weight": 4,
+    "first_day": 299,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "mutantmore:mutant_shulker",
+    "weight": 3,
+    "first_day": 428,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "goety:ender_keeper",
+    "weight": 2,
+    "first_day": 493,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "ec_ad:sculksaur",
+    "weight": 1,
+    "first_day": 566,
+    "last_day": 0,
+    "max_spawns": 1
+  }
+]

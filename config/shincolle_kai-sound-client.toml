@@ -1,0 +1,19 @@
+
+#Client-local ship sound settings
+[sound]
+	#Play friendly ship voice sounds on this client
+	shipVoiceEnabled = false
+	#Friendly ship voice volume on this client
+	#Range: 0.0 ~ 1.0
+	shipVoiceVolume = 1.0
+	#Play friendly ship timekeeping voices on this client
+	timekeepingEnabled = false
+	#Friendly ship timekeeping volume on this client
+	#Range: 0.0 ~ 1.0
+	timekeepingVolume = 1.0
+	#Play hostile ship voice sounds on this client
+	hostileShipVoiceEnabled = false
+	#Hostile ship voice volume on this client
+	#Range: 0.0 ~ 1.0
+	hostileShipVoiceVolume = 1.0
+

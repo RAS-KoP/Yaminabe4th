@@ -1,0 +1,347 @@
+[
+  {
+    "entity": "earthmobsmod:bouldering_zombie",
+    "weight": 22,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "iceandfire:dread_thrall",
+    "weight": 20,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "opposing_force:frowzy",
+    "weight": 20,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "earthmobsmod:viler_witch",
+    "weight": 18,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:watchling",
+    "weight": 18,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "minecraft:skeleton",
+    "weight": 18,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "minecraft:zombie",
+    "weight": 18,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "opposing_force:umber_spider",
+    "weight": 18,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "ec_ad:guardian_minion",
+    "weight": 16,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:warlock",
+    "weight": 16,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "goetyhostility:iceologer",
+    "weight": 16,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "goetyhostility:wind_caller",
+    "weight": 16,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "minecraft:spider",
+    "weight": 16,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "opposing_force:skyvern",
+    "weight": 16,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:conquillager",
+    "weight": 22,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "earthmobsmod:bone_spider",
+    "weight": 20,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:heretic",
+    "weight": 18,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:wraith",
+    "weight": 18,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:cryologer",
+    "weight": 16,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:reaper",
+    "weight": 16,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:storm_caster",
+    "weight": 16,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "minecraft:pillager",
+    "weight": 18,
+    "first_day": 19,
+    "last_day": 0
+  },
+  {
+    "entity": "ec_ad:sculkraptor",
+    "weight": 16,
+    "first_day": 19,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:piker",
+    "weight": 20,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "grimoireofgaia:orc",
+    "weight": 18,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:blastling",
+    "weight": 16,
+    "first_day": 33,
+    "last_day": 0
+  },
+  {
+    "entity": "grimoireofgaia:oni",
+    "weight": 16,
+    "first_day": 33,
+    "last_day": 0
+  },
+  {
+    "entity": "minecraft:witch",
+    "weight": 14,
+    "first_day": 33,
+    "last_day": 0
+  },
+  {
+    "entity": "iceandfire:myrmex_soldier",
+    "weight": 18,
+    "first_day": 40,
+    "last_day": 0
+  },
+  {
+    "entity": "grimoireofgaia:arachne",
+    "weight": 16,
+    "first_day": 40,
+    "last_day": 0
+  },
+  {
+    "entity": "iceandfire:cockatrice",
+    "weight": 16,
+    "first_day": 40,
+    "last_day": 0
+  },
+  {
+    "entity": "iceandfire:ghost",
+    "weight": 16,
+    "first_day": 40,
+    "last_day": 0
+  },
+  {
+    "entity": "minecraft:vindicator",
+    "weight": 16,
+    "first_day": 40,
+    "last_day": 0
+  },
+  {
+    "entity": "minecraft:enderman",
+    "weight": 12,
+    "first_day": 40,
+    "last_day": 0
+  },
+  {
+    "entity": "grimoireofgaia:dullahan",
+    "weight": 14,
+    "first_day": 48,
+    "last_day": 0
+  },
+  {
+    "entity": "grimoireofgaia:succubus",
+    "weight": 14,
+    "first_day": 48,
+    "last_day": 0
+  },
+  {
+    "entity": "goetyhostility:blackguard",
+    "weight": 14,
+    "first_day": 63,
+    "last_day": 0
+  },
+  {
+    "entity": "opposing_force:rambler",
+    "weight": 12,
+    "first_day": 72,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:necromancer",
+    "weight": 10,
+    "first_day": 72,
+    "last_day": 0
+  },
+  {
+    "entity": "iceandfire:dread_knight",
+    "weight": 12,
+    "first_day": 89,
+    "last_day": 0
+  },
+  {
+    "entity": "minecraft:evoker",
+    "weight": 6,
+    "first_day": 89,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "goetyhostility:hostile_leapleaf",
+    "weight": 8,
+    "first_day": 98,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "minecraft:illusioner",
+    "weight": 5,
+    "first_day": 98,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "grimoireofgaia:bone_knight",
+    "weight": 8,
+    "first_day": 108,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "minecraft:ravager",
+    "weight": 5,
+    "first_day": 128,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "goety:minister",
+    "weight": 4,
+    "first_day": 161,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "iceandfire:dread_lich",
+    "weight": 4,
+    "first_day": 161,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "goety:crone",
+    "weight": 4,
+    "first_day": 173,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "grimoireofgaia:minotaur",
+    "weight": 4,
+    "first_day": 185,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "iceandfire:cyclops",
+    "weight": 2,
+    "first_day": 267,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "goety:endersent",
+    "weight": 3,
+    "first_day": 299,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "iceandfire:hydra",
+    "weight": 1,
+    "first_day": 388,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "goety:vizier",
+    "weight": 1,
+    "first_day": 449,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "goety:ender_keeper",
+    "weight": 1,
+    "first_day": 493,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "ec_ad:sculksaur",
+    "weight": 1,
+    "first_day": 566,
+    "last_day": 0,
+    "max_spawns": 1
+  }
+]

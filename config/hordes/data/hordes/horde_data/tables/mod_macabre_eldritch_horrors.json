@@ -1,0 +1,214 @@
+[
+  {
+    "entity": "macabre:gargamaw_minion",
+    "weight": 24,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:mortemgerm",
+    "weight": 24,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:skeletal_raven",
+    "weight": 24,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:bloat",
+    "weight": 22,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:mosquito",
+    "weight": 22,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:pepsin",
+    "weight": 22,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:player_corpse",
+    "weight": 22,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:slumber",
+    "weight": 22,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:bellows_grazer",
+    "weight": 20,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:blood_breather",
+    "weight": 20,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:goresayer",
+    "weight": 20,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:leukocyte",
+    "weight": 18,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:mauler",
+    "weight": 18,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:prophet_echo",
+    "weight": 18,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:hollow",
+    "weight": 16,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:bloody_eagle",
+    "weight": 18,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:teethcrawler_night",
+    "weight": 16,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:vestige",
+    "weight": 16,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:smirk_night",
+    "weight": 10,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:desert_worm_night",
+    "weight": 14,
+    "first_day": 48,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:shadow",
+    "weight": 14,
+    "first_day": 48,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:fingercrawler",
+    "weight": 12,
+    "first_day": 48,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:cave_maggot",
+    "weight": 10,
+    "first_day": 48,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:smiley_night",
+    "weight": 10,
+    "first_day": 48,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:watcher_night",
+    "weight": 12,
+    "first_day": 72,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:gruehl",
+    "weight": 10,
+    "first_day": 72,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:kusozu_fetus",
+    "weight": 3,
+    "first_day": 197,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "macabre:marrow_night",
+    "weight": 2,
+    "first_day": 407,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "macabre:giant_night",
+    "weight": 2,
+    "first_day": 470,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "macabre:brainhemoth_night",
+    "weight": 2,
+    "first_day": 541,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "macabre:tantrum",
+    "weight": 2,
+    "first_day": 566,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "macabre:goreworm_head",
+    "weight": 1,
+    "first_day": 704,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "macabre:meshuggeneh",
+    "weight": 1,
+    "first_day": 767,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "macabre:dead_god",
+    "weight": 1,
+    "first_day": 800,
+    "last_day": 0,
+    "max_spawns": 1
+  }
+]

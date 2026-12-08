@@ -1,0 +1,13 @@
+name = "Astemir Re Lib"
+filename = "astemirlib_re-1.20.1-forge-1.2.987-SNAPSHOT.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "c03d885de67ece60a2544ae99a91e8dd957d24fa"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9704553
+project-id = 1766105

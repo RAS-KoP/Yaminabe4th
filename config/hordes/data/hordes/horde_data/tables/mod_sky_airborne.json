@@ -1,0 +1,192 @@
+[
+  {
+    "entity": "scguns:swarm",
+    "weight": 30,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "opposing_force:whizz",
+    "weight": 26,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:wrecker_helicube",
+    "weight": 26,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:irk",
+    "weight": 24,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:fly_night",
+    "weight": 24,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:mosquito",
+    "weight": 24,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:skeletal_raven",
+    "weight": 22,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "opposing_force:skyvern",
+    "weight": 22,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:tormentor",
+    "weight": 20,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:malghast",
+    "weight": 18,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "scguns:sky_carrier",
+    "weight": 24,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:nitro_beetle",
+    "weight": 22,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:gorebat_night",
+    "weight": 20,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:baloon_eye_night",
+    "weight": 18,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:bloody_eagle",
+    "weight": 18,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "iceandfire:ghost",
+    "weight": 18,
+    "first_day": 40,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:gargoyle",
+    "weight": 18,
+    "first_day": 48,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:end_dweller",
+    "weight": 16,
+    "first_day": 48,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:anomaly",
+    "weight": 12,
+    "first_day": 63,
+    "last_day": 0
+  },
+  {
+    "entity": "opposing_force:ladybug",
+    "weight": 16,
+    "first_day": 72,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:mutant_bat",
+    "weight": 8,
+    "first_day": 139,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "scgextra:drone",
+    "weight": 6,
+    "first_day": 161,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "scguns:mother_ghast",
+    "weight": 6,
+    "first_day": 173,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "mutantmore:mutant_phantom",
+    "weight": 4,
+    "first_day": 238,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "macabre:massiveeye_night",
+    "weight": 3,
+    "first_day": 283,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "scgextra:end_scorpion",
+    "weight": 3,
+    "first_day": 283,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "scgextra:cog_gigantes",
+    "weight": 3,
+    "first_day": 332,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "iceandfire:fire_dragon",
+    "weight": 1,
+    "first_day": 646,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "iceandfire:ice_dragon",
+    "weight": 1,
+    "first_day": 646,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "iceandfire:lightning_dragon",
+    "weight": 1,
+    "first_day": 646,
+    "last_day": 0,
+    "max_spawns": 1
+  }
+]

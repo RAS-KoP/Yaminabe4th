@@ -1,0 +1,13 @@
+name = "Goety's Delight"
+filename = "goetydelight-1.5.3fix3.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "d2f25a51ced7a3ffed9bfc2ff81a8e5c2909a908"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9716370
+project-id = 1363736

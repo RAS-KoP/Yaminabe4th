@@ -1,0 +1,13 @@
+name = "JourneyMap"
+filename = "journeymap-forge-1.20.1-6.0.8.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "2a1f35b5157faeb7910ce31e47e9145d03f5f3bb"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9743452
+project-id = 32274

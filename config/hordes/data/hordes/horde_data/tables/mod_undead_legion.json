@@ -1,0 +1,278 @@
+[
+  {
+    "entity": "earthmobsmod:bouldering_zombie",
+    "weight": 28,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "earthmobsmod:lobber_zombie",
+    "weight": 26,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:frayed",
+    "weight": 26,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "earthmobsmod:skeleton_wolf",
+    "weight": 24,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:rattled",
+    "weight": 24,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "goetyhostility:frozen_zombie",
+    "weight": 24,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "goetyhostility:jungle_zombie",
+    "weight": 24,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "goetyhostility:mossy_skeleton",
+    "weight": 24,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "iceandfire:dread_thrall",
+    "weight": 24,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "earthmobsmod:zombified_rabbit",
+    "weight": 22,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "goetyhostility:sunken_skeleton",
+    "weight": 20,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "earthmobsmod:bouldering_drowned",
+    "weight": 18,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "earthmobsmod:lobber_drowned",
+    "weight": 18,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:haunted_armor",
+    "weight": 18,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:bone_lord",
+    "weight": 16,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:hostile_skeleton_pillager",
+    "weight": 22,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:hostile_zombie_vindicator",
+    "weight": 22,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:wraith",
+    "weight": 22,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:border_wraith",
+    "weight": 20,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:muck_wraith",
+    "weight": 20,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:reaper",
+    "weight": 18,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "goetyhostility:vanguard",
+    "weight": 18,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "grimoireofgaia:mummy",
+    "weight": 18,
+    "first_day": 19,
+    "last_day": 0
+  },
+  {
+    "entity": "iceandfire:dread_ghoul",
+    "weight": 20,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "iceandfire:dread_beast",
+    "weight": 18,
+    "first_day": 33,
+    "last_day": 0
+  },
+  {
+    "entity": "iceandfire:ghost",
+    "weight": 16,
+    "first_day": 40,
+    "last_day": 0
+  },
+  {
+    "entity": "grimoireofgaia:dullahan",
+    "weight": 14,
+    "first_day": 48,
+    "last_day": 0
+  },
+  {
+    "entity": "goetyhostility:blackguard",
+    "weight": 14,
+    "first_day": 63,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:necromancer",
+    "weight": 10,
+    "first_day": 72,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:cairn_necromancer",
+    "weight": 10,
+    "first_day": 80,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:mossy_necromancer",
+    "weight": 10,
+    "first_day": 80,
+    "last_day": 0
+  },
+  {
+    "entity": "iceandfire:dread_knight",
+    "weight": 12,
+    "first_day": 89,
+    "last_day": 0
+  },
+  {
+    "entity": "grimoireofgaia:banshee",
+    "weight": 7,
+    "first_day": 98,
+    "last_day": 0,
+    "max_spawns": 3
+  },
+  {
+    "entity": "grimoireofgaia:bone_knight",
+    "weight": 8,
+    "first_day": 108,
+    "last_day": 0,
+    "max_spawns": 3
+  },
+  {
+    "entity": "grimoireofgaia:flesh_lich",
+    "weight": 8,
+    "first_day": 108,
+    "last_day": 0,
+    "max_spawns": 3
+  },
+  {
+    "entity": "mutantmore:mutant_jungle_zombie",
+    "weight": 5,
+    "first_day": 128,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "iceandfire:dread_lich",
+    "weight": 4,
+    "first_day": 161,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "mutantmore:mutant_frozen_zombie",
+    "weight": 4,
+    "first_day": 173,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "goety:skull_lord",
+    "weight": 3,
+    "first_day": 197,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "mutantmore:mutant_phantom",
+    "weight": 3,
+    "first_day": 238,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "mutantmore:mutant_husk",
+    "weight": 3,
+    "first_day": 267,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "goety:wight",
+    "weight": 2,
+    "first_day": 283,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "mutantmore:mutant_wither_skeleton",
+    "weight": 2,
+    "first_day": 299,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "goety:wither_necromancer",
+    "weight": 2,
+    "first_day": 315,
+    "last_day": 0,
+    "max_spawns": 1
+  }
+]

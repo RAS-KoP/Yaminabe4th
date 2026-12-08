@@ -1,0 +1,252 @@
+[
+  {
+    "entity": "macabre:smalleye_night",
+    "weight": 28,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:fly_night",
+    "weight": 26,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:brainmite_night",
+    "weight": 24,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:loose_night",
+    "weight": 24,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:maggot_night",
+    "weight": 24,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:saliva_night",
+    "weight": 24,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:witness_maw_night",
+    "weight": 24,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:witness_night",
+    "weight": 24,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:worm_night",
+    "weight": 24,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:crawler_night",
+    "weight": 24,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:meatworm_night",
+    "weight": 22,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:braincrab_night",
+    "weight": 20,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:numblip_night",
+    "weight": 20,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:marauder_night",
+    "weight": 16,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:split_night",
+    "weight": 16,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:flayer_night",
+    "weight": 18,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:gorebat_night",
+    "weight": 18,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:gorehound_night",
+    "weight": 18,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:skelmouth_night",
+    "weight": 18,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:baloon_eye_night",
+    "weight": 16,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:desertmouthbreather_night",
+    "weight": 16,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:mouthbreather_night",
+    "weight": 16,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:sandcleft_night",
+    "weight": 16,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:skineye_night",
+    "weight": 14,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:brainjelly_night",
+    "weight": 12,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:skeletalllump_night",
+    "weight": 14,
+    "first_day": 48,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:scraplump_night",
+    "weight": 10,
+    "first_day": 72,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:wanderer_night",
+    "weight": 10,
+    "first_day": 72,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:skinmaw_night",
+    "weight": 9,
+    "first_day": 72,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:skineyeball_night",
+    "weight": 8,
+    "first_day": 98,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:cave_dweller",
+    "weight": 5,
+    "first_day": 150,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "macabre:hemoslime_night",
+    "weight": 5,
+    "first_day": 150,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "macabre:scalper_night",
+    "weight": 4,
+    "first_day": 173,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "macabre:fatty_night",
+    "weight": 4,
+    "first_day": 238,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "macabre:spitter_night",
+    "weight": 4,
+    "first_day": 238,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "macabre:limbsplitter_night",
+    "weight": 3,
+    "first_day": 267,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "macabre:massiveeye_night",
+    "weight": 3,
+    "first_day": 283,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "macabre:trunk_night",
+    "weight": 3,
+    "first_day": 299,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "macabre:marrow_night",
+    "weight": 2,
+    "first_day": 407,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "macabre:giant_night",
+    "weight": 2,
+    "first_day": 470,
+    "last_day": 0,
+    "max_spawns": 1
+  }
+]

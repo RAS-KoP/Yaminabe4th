@@ -1,0 +1,171 @@
+[
+  {
+    "entity": "opposing_force:fire_slime",
+    "weight": 26,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "earthmobsmod:wither_skeleton_wolf",
+    "weight": 24,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:damned",
+    "weight": 22,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "scguns:zombified_hornlin",
+    "weight": 22,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:malghast",
+    "weight": 18,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "scguns:hornlin",
+    "weight": 24,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "goetyhostility:inferno",
+    "weight": 22,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:failed_one",
+    "weight": 22,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "scguns:sulfurhead",
+    "weight": 22,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "minecraft:piglin",
+    "weight": 30,
+    "first_day": 19,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:asghar_flamer",
+    "weight": 14,
+    "first_day": 72,
+    "last_day": 0
+  },
+  {
+    "entity": "goetyhostility:zombified_piglin_brute",
+    "weight": 16,
+    "first_day": 80,
+    "last_day": 0
+  },
+  {
+    "entity": "minecraft:piglin_brute",
+    "weight": 16,
+    "first_day": 80,
+    "last_day": 0
+  },
+  {
+    "entity": "scguns:mother_ghast",
+    "weight": 6,
+    "first_day": 173,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "scgextra:asghar_worker",
+    "weight": 6,
+    "first_day": 185,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "scgextra:asghar_surgeon",
+    "weight": 4,
+    "first_day": 267,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "goetyhostility:wildfire",
+    "weight": 4,
+    "first_day": 283,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "mutantmore:mutant_wither_skeleton",
+    "weight": 3,
+    "first_day": 299,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "goety:wither_necromancer",
+    "weight": 3,
+    "first_day": 315,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "mutantmore:mutant_blaze",
+    "weight": 2,
+    "first_day": 350,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "mutantmore:mutant_hoglin",
+    "weight": 2,
+    "first_day": 350,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "scgextra:soul_ripper",
+    "weight": 2,
+    "first_day": 350,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "scgextra:flaming_head",
+    "weight": 2,
+    "first_day": 428,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "scgextra:netherite_eater",
+    "weight": 2,
+    "first_day": 428,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "goety:apostle",
+    "weight": 1,
+    "first_day": 493,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "scgextra:candle_fiend",
+    "weight": 1,
+    "first_day": 646,
+    "last_day": 0,
+    "max_spawns": 1
+  }
+]

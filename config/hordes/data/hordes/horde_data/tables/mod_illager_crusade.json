@@ -1,0 +1,158 @@
+[
+  {
+    "entity": "goety:ripper",
+    "weight": 24,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:irk",
+    "weight": 20,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:tormentor",
+    "weight": 18,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "goetyhostility:geomancer",
+    "weight": 18,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "goetyhostility:iceologer",
+    "weight": 18,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "goetyhostility:wind_caller",
+    "weight": 18,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:preacher",
+    "weight": 14,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:conquillager",
+    "weight": 28,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:inquillager",
+    "weight": 26,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "goetyhostility:mountaineer",
+    "weight": 26,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "goetyhostility:vindicator_chef",
+    "weight": 24,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:cryologer",
+    "weight": 18,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:envioker",
+    "weight": 18,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:sorcerer",
+    "weight": 18,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:storm_caster",
+    "weight": 18,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:trampler",
+    "weight": 16,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:piker",
+    "weight": 26,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:crusher",
+    "weight": 20,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "scguns:blunderer",
+    "weight": 14,
+    "first_day": 48,
+    "last_day": 0
+  },
+  {
+    "entity": "goetyhostility:hostile_squall_golem",
+    "weight": 7,
+    "first_day": 118,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "goety:armored_ravager",
+    "weight": 6,
+    "first_day": 118,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "goety:minister",
+    "weight": 4,
+    "first_day": 161,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "goety:hostile_redstone_golem",
+    "weight": 3,
+    "first_day": 369,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "goety:vizier",
+    "weight": 2,
+    "first_day": 449,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "goety:hostile_redstone_monstrosity",
+    "weight": 1,
+    "first_day": 618,
+    "last_day": 0,
+    "max_spawns": 1
+  }
+]

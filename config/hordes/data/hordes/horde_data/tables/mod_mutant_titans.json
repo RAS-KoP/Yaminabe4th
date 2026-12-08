@@ -1,0 +1,144 @@
+[
+  {
+    "entity": "earthmobsmod:bouldering_zombie",
+    "weight": 24,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "earthmobsmod:lobber_zombie",
+    "weight": 24,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "goetyhostility:frozen_zombie",
+    "weight": 22,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "goetyhostility:jungle_zombie",
+    "weight": 22,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "opposing_force:frowzy",
+    "weight": 20,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "earthmobsmod:wither_skeleton_wolf",
+    "weight": 18,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "earthmobsmod:bone_spider",
+    "weight": 20,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "goetyhostility:inferno",
+    "weight": 16,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:inflicted_boar",
+    "weight": 18,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:inflicted_wolf",
+    "weight": 18,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "opposing_force:dicer",
+    "weight": 14,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "opposing_force:rambler",
+    "weight": 12,
+    "first_day": 72,
+    "last_day": 0
+  },
+  {
+    "entity": "mutantmore:mutant_jungle_zombie",
+    "weight": 9,
+    "first_day": 128,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "scgextra:mutant_bat",
+    "weight": 8,
+    "first_day": 139,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "opposing_force:guzzler",
+    "weight": 6,
+    "first_day": 139,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "mutantmore:mutant_frozen_zombie",
+    "weight": 7,
+    "first_day": 173,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "mutantmore:mutant_phantom",
+    "weight": 5,
+    "first_day": 238,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "mutantmore:mutant_husk",
+    "weight": 5,
+    "first_day": 267,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "mutantmore:mutant_wither_skeleton",
+    "weight": 4,
+    "first_day": 299,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "mutantmore:mutant_blaze",
+    "weight": 3,
+    "first_day": 350,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "mutantmore:mutant_hoglin",
+    "weight": 3,
+    "first_day": 350,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "mutantmore:mutant_shulker",
+    "weight": 3,
+    "first_day": 428,
+    "last_day": 0,
+    "max_spawns": 1
+  }
+]

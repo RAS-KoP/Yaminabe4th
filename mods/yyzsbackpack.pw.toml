@@ -1,0 +1,13 @@
+name = "yyz's backpack"
+filename = "yyzsbackpack-0.0.11-reborn+1.20.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "7b38338ad706c0779eb2abfade9ef9e0f81d985e"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9331431
+project-id = 1285177

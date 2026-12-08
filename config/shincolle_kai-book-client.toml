@@ -1,0 +1,8 @@
+
+#Last reading position of the handheld manual
+[bookmark]
+	#Range: 0 ~ 6
+	chapter = 0
+	#Range: > 0
+	page = 0
+

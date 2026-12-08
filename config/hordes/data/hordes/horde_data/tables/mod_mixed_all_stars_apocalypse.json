@@ -1,0 +1,590 @@
+[
+  {
+    "entity": "earthmobsmod:bouldering_zombie",
+    "weight": 18,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:conquillager",
+    "weight": 18,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "earthmobsmod:viler_witch",
+    "weight": 16,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:reaper",
+    "weight": 16,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:warlock",
+    "weight": 16,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "minecraft:pillager",
+    "weight": 16,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "minecraft:creeper",
+    "weight": 12,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "superbwarfare:senpai",
+    "weight": 8,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:storm_caster",
+    "weight": 16,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:cog_bombardier",
+    "weight": 16,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "ec_ad:sculkraptor",
+    "weight": 16,
+    "first_day": 19,
+    "last_day": 0
+  },
+  {
+    "entity": "scguns:cog_knight",
+    "weight": 18,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:bloody_eagle",
+    "weight": 16,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:fac_trench_sniper",
+    "weight": 16,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "scguns:subjugator",
+    "weight": 16,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "opposing_force:dicer",
+    "weight": 14,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:blastling",
+    "weight": 16,
+    "first_day": 33,
+    "last_day": 0
+  },
+  {
+    "entity": "minecraft:witch",
+    "weight": 14,
+    "first_day": 33,
+    "last_day": 0
+  },
+  {
+    "entity": "minecraft:vindicator",
+    "weight": 16,
+    "first_day": 40,
+    "last_day": 0
+  },
+  {
+    "entity": "minecraft:enderman",
+    "weight": 14,
+    "first_day": 40,
+    "last_day": 0
+  },
+  {
+    "entity": "minecraft:wither_skeleton",
+    "weight": 16,
+    "first_day": 48,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:shadow",
+    "weight": 14,
+    "first_day": 48,
+    "last_day": 0
+  },
+  {
+    "entity": "minecraft:blaze",
+    "weight": 14,
+    "first_day": 48,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:fac_tank_buster",
+    "weight": 14,
+    "first_day": 48,
+    "last_day": 0
+  },
+  {
+    "entity": "goetyhostility:blackguard",
+    "weight": 14,
+    "first_day": 63,
+    "last_day": 0
+  },
+  {
+    "entity": "iceandfire:dread_scuttler",
+    "weight": 14,
+    "first_day": 63,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:wrecker_biker",
+    "weight": 16,
+    "first_day": 72,
+    "last_day": 0
+  },
+  {
+    "entity": "opposing_force:ladybug",
+    "weight": 14,
+    "first_day": 72,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:asghar_flamer",
+    "weight": 14,
+    "first_day": 72,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:necromancer",
+    "weight": 12,
+    "first_day": 72,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:gruehl",
+    "weight": 12,
+    "first_day": 72,
+    "last_day": 0
+  },
+  {
+    "entity": "goetyhostility:zombified_piglin_brute",
+    "weight": 14,
+    "first_day": 80,
+    "last_day": 0
+  },
+  {
+    "entity": "minecraft:piglin_brute",
+    "weight": 12,
+    "first_day": 80,
+    "last_day": 0
+  },
+  {
+    "entity": "iceandfire:dread_knight",
+    "weight": 14,
+    "first_day": 89,
+    "last_day": 0
+  },
+  {
+    "entity": "minecraft:ghast",
+    "weight": 8,
+    "first_day": 89,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "minecraft:evoker",
+    "weight": 6,
+    "first_day": 89,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "iceandfire:myrmex_sentinel",
+    "weight": 12,
+    "first_day": 98,
+    "last_day": 0
+  },
+  {
+    "entity": "grimoireofgaia:behender",
+    "weight": 8,
+    "first_day": 98,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "minecraft:illusioner",
+    "weight": 4,
+    "first_day": 98,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "grimoireofgaia:bone_knight",
+    "weight": 10,
+    "first_day": 108,
+    "last_day": 0,
+    "max_spawns": 3
+  },
+  {
+    "entity": "minecraft:zoglin",
+    "weight": 10,
+    "first_day": 108,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "scguns:praetor",
+    "weight": 10,
+    "first_day": 108,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "grimoireofgaia:flesh_lich",
+    "weight": 8,
+    "first_day": 108,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "goetyhostility:hostile_squall_golem",
+    "weight": 8,
+    "first_day": 118,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "minecraft:ravager",
+    "weight": 5,
+    "first_day": 128,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "opposing_force:guzzler",
+    "weight": 6,
+    "first_day": 139,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "scgextra:drone",
+    "weight": 6,
+    "first_day": 161,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "scgextra:head_hunter",
+    "weight": 6,
+    "first_day": 161,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "iceandfire:dread_lich",
+    "weight": 4,
+    "first_day": 161,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "scguns:mother_ghast",
+    "weight": 6,
+    "first_day": 173,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "macabre:scalper_night",
+    "weight": 5,
+    "first_day": 173,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "grimoireofgaia:minotaur",
+    "weight": 5,
+    "first_day": 185,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "macabre:limbsplitter_night",
+    "weight": 5,
+    "first_day": 267,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "iceandfire:cyclops",
+    "weight": 2,
+    "first_day": 267,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "goetyhostility:wildfire",
+    "weight": 3,
+    "first_day": 283,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "goety:endersent",
+    "weight": 3,
+    "first_day": 299,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "mutantmore:mutant_wither_skeleton",
+    "weight": 3,
+    "first_day": 299,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "goety:wither_necromancer",
+    "weight": 3,
+    "first_day": 315,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "shincolle_kai:ca_takao_mob",
+    "weight": 2,
+    "first_day": 315,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "scgextra:cog_devastator",
+    "weight": 2,
+    "first_day": 332,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "scgextra:fac_walker",
+    "weight": 2,
+    "first_day": 332,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "mutantmore:mutant_blaze",
+    "weight": 2,
+    "first_day": 350,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "mutantmore:mutant_hoglin",
+    "weight": 2,
+    "first_day": 350,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "scgextra:soul_ripper",
+    "weight": 2,
+    "first_day": 350,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "goety:hostile_redstone_golem",
+    "weight": 3,
+    "first_day": 369,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "iceandfire:hydra",
+    "weight": 1,
+    "first_day": 388,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "mutantmore:mutant_shulker",
+    "weight": 2,
+    "first_day": 428,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "goety:vizier",
+    "weight": 1,
+    "first_day": 449,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "goety:apostle",
+    "weight": 1,
+    "first_day": 493,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "goety:ender_keeper",
+    "weight": 1,
+    "first_day": 493,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "minecraft:wither",
+    "weight": 1,
+    "first_day": 493,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "scgextra:fac_tank",
+    "weight": 1,
+    "first_day": 516,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "scgextra:wrecker_dozer",
+    "weight": 1,
+    "first_day": 516,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "macabre:brainhemoth_night",
+    "weight": 1,
+    "first_day": 541,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "ec_ad:sculksaur",
+    "weight": 1,
+    "first_day": 566,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "macabre:tantrum",
+    "weight": 1,
+    "first_day": 566,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "minecraft:warden",
+    "weight": 1,
+    "first_day": 591,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "goety:hostile_redstone_monstrosity",
+    "weight": 1,
+    "first_day": 618,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "iceandfire:fire_dragon",
+    "weight": 1,
+    "first_day": 646,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "iceandfire:ice_dragon",
+    "weight": 1,
+    "first_day": 646,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "iceandfire:lightning_dragon",
+    "weight": 1,
+    "first_day": 646,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "scgextra:candle_fiend",
+    "weight": 1,
+    "first_day": 646,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "shincolle_kai:cv_akagi_mob",
+    "weight": 1,
+    "first_day": 675,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "macabre:goreworm_head",
+    "weight": 1,
+    "first_day": 704,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "scgextra:cog_juggernaut",
+    "weight": 1,
+    "first_day": 735,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "scguns:scamp_tank",
+    "weight": 1,
+    "first_day": 735,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "macabre:meshuggeneh",
+    "weight": 1,
+    "first_day": 767,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "shincolle_kai:bb_yamato_mob",
+    "weight": 1,
+    "first_day": 767,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "macabre:dead_god",
+    "weight": 1,
+    "first_day": 800,
+    "last_day": 0,
+    "max_spawns": 1
+  }
+]

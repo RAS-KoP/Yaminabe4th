@@ -1,0 +1,156 @@
+[
+  {
+    "entity": "scguns:cog_minion",
+    "weight": 32,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:cog_venator",
+    "weight": 30,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:cog_vulture",
+    "weight": 28,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "scguns:scampler",
+    "weight": 26,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "opposing_force:volt",
+    "weight": 22,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:cog_bombardier",
+    "weight": 22,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "scguns:sky_carrier",
+    "weight": 22,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "opposing_force:trembler",
+    "weight": 18,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "scguns:cog_knight",
+    "weight": 26,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:copper_knight",
+    "weight": 20,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "opposing_force:dicer",
+    "weight": 16,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:gargoyle",
+    "weight": 14,
+    "first_day": 48,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:cog_trenchbleeder",
+    "weight": 14,
+    "first_day": 72,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:scrap_guard",
+    "weight": 14,
+    "first_day": 72,
+    "last_day": 0
+  },
+  {
+    "entity": "goetyhostility:hostile_squall_golem",
+    "weight": 8,
+    "first_day": 118,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "scgextra:drone",
+    "weight": 6,
+    "first_day": 161,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "scgextra:oppressor",
+    "weight": 6,
+    "first_day": 161,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "scgextra:cog_centipede",
+    "weight": 3,
+    "first_day": 332,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "scgextra:cog_devastator",
+    "weight": 3,
+    "first_day": 332,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "scgextra:cog_gigantes",
+    "weight": 3,
+    "first_day": 332,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "goety:hostile_redstone_golem",
+    "weight": 3,
+    "first_day": 369,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "goety:hostile_redstone_monstrosity",
+    "weight": 1,
+    "first_day": 618,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "scgextra:cog_juggernaut",
+    "weight": 1,
+    "first_day": 735,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "scguns:scamp_tank",
+    "weight": 1,
+    "first_day": 735,
+    "last_day": 0,
+    "max_spawns": 1
+  }
+]

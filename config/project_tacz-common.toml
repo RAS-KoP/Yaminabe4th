@@ -1,0 +1,2779 @@
+
+[android]
+	#If false, Android-related items become unobtainable:
+	#- Android model items are hidden from the creative tab
+	#- Android upgrade template is hidden from the creative tab
+	#- Android crafting/upgrade recipes are disabled
+	#Existing placed android entities are NOT removed or harmed; this only affects obtaining items.
+	enableAndroidContent = true
+	#If true, the Android loadout GUI includes 4 armor slots (helmet/chest/legs/boots).
+	#If false, the armor slots UI is hidden, which effectively prevents equipping armor via the GUI.
+	#(Existing equipped armor is not forcibly removed.)
+	enableAndroidArmorSlots = true
+
+	[android.healing]
+		#If true, owners can right-click their Android with an iron ingot to repair/heal it.
+		#Consumes 1 iron ingot per successful heal.
+		#No effect (and no ingot consumed) if the Android is already at full health.
+		ironIngotEnabled = true
+		#How much health to heal per iron ingot right-click.
+		#Note: 1 heart = 2 health points.
+		#Example: 20.0 = 20 health points = 10 hearts.
+		#Range: 0.0 ~ 2048.0
+		ironIngotHealHearts = 20.0
+
+	[android.tacz]
+		#Maximum shooting/engagement range (blocks).
+		#Range: 0.0 ~ 256.0
+		maxRange = 96.0
+		#If true, requires line-of-sight to shoot.
+		requireLineOfSight = true
+		#How long to keep pursuing after losing line-of-sight (ticks).
+		#Range: 0 ~ 400
+		maxLostSightTicks = 40
+		#Try to move closer until within this distance (blocks).
+		#Range: 0.0 ~ 256.0
+		approachRange = 45.0
+		#Extra buffer around approachRange to reduce jittery movement (blocks).
+		#Range: 0.0 ~ 64.0
+		approachRangeHysteresis = 7.5
+		#Movement speed multiplier while engaging with a gun.
+		#Range: 0.0 ~ 4.0
+		moveSpeed = 1.2
+		#Strafe speed while engaging (0 disables strafing).
+		#Range: 0.0 ~ 2.0
+		strafeSpeed = 0.65
+		#Cooldown after melee before resuming gun behavior (ticks).
+		#Range: 0 ~ 400
+		meleeRecoveryTicks = 15
+		#Required TaCZ aiming progress [0.0-1.0] before attempting to shoot.
+		#0.0 disables this check. Matches old-mod tuning.
+		#Range: 0.0 ~ 1.0
+		requiredAimProgress = 0.35
+		#Random aim jitter (degrees) applied when firing TaCZ guns.
+		#0 = perfectly accurate. Higher values make androids miss more at range.
+		#This is applied as small random yaw/pitch offsets when calling TaCZ shoot().
+		#Range: 0.0 ~ 45.0
+		shotInaccuracyDegrees = 2.5
+		#Maximum continuous firing time (ticks) before forcing a short reposition.
+		#This helps prevent androids getting stuck endlessly shooting into cover.
+		#0 disables. Applies only while stationary and actively shooting.
+		#Range: 0 ~ 1200
+		maxSustainedFireTicks = 100
+		#How long (ticks) to focus on repositioning after maxSustainedFireTicks triggers.
+		#During this window, the android will move to a lateral offset and not attempt to shoot.
+		#0 disables the pause (not recommended if maxSustainedFireTicks > 0).
+		#Range: 0 ~ 400
+		repositionAfterSustainedFireTicks = 40
+		#How often (ticks) the android attempts a gun action (shoot/reload/bolt/etc) while engaging.
+		#1 = every tick, 2 = every other tick, etc. Matches old-mod tuning.
+		#Range: 1 ~ 200
+		shootAttemptIntervalTicks = 1
+		#Minimum delay (ticks) applied after ANY successful TaCZ shot.
+		#This is a hard cap for fire rate and helps prevent close-range rapid-fire glitches.
+		#0 disables. Applied in addition to TaCZ native cooldowns (and combined with per-gun-type extra delays).
+		#Range: 0 ~ 200
+		minPostSuccessShotDelayTicks = 0
+
+		[android.tacz.delays]
+			#If true, applies extra delay ticks AFTER a successful TaCZ shot based on the gun index 'type'.
+			#This is used to slow down RPG/launcher/sniper/shotgun types (old-mod behavior).
+			extraShotDelayEnabled = true
+			#Optional extra delay (ticks) added AFTER a successful shot, based on the TaCZ gun index 'type'.
+			#Format: 'type=ticks'. Defaults are old-mod proven values.
+			#Examples: 'rpg=200', 'launcher=200', 'sniper=80', 'shotgun=50'.
+			#NOTE: TaCZ uses multiple type strings (e.g. both 'rpg' and 'launcher'), so keeping both is intentional.
+			extraShotDelayTicksByGunType = ["rpg=200", "launcher=200", "sniper=80", "shotgun=50"]
+
+	[android.targeting]
+		#If true, androids will never target Players or other Androids (even with different owners).
+		#Enable this for PvE / safety-focused servers.
+		#Default is false. Same-owner androids are always protected in code.
+		preventTargetingPlayersAndAndroids = false
+		#Allowlist of entity types this android can target.
+		#Entries support:
+		#- special token 'monster' (targets any Monster)
+		#- entity type id, e.g. 'minecraft:zombie'
+		#- tag reference, e.g. '#minecraft:skeletons'
+		allowlist = ["monster", "project_tacz:android"]
+		#Denylist of entity types this android will never target.
+		#Same formats as allowlist. Default excludes creepers.
+		denylist = ["minecraft:creeper"]
+
+	[android.tiers]
+
+		#Per-tier Android presentation + stats.
+		#These defaults are intentionally strong (HP starts at 80 and scales upward).
+		#You can tune them for your pack/server without touching datapacks.
+		[android.tiers.model_a_red]
+			#Display name for this tier (used for item + entity name when not renamed).
+			displayName = "Android Model A"
+			#Overlay tint color (0xRRGGBB).
+			#Range: 0 ~ 16777215
+			overlayColor = 16711680
+
+			[android.tiers.model_a_red.stats]
+				#Base max health for this tier.
+				#NOTE: Minecraft's vanilla MAX_HEALTH attribute clamps to 1024.0.
+				#Values above 1024 will be clamped in-game.
+				#Range: 1.0 ~ 1024.0
+				maxHealth = 80.0
+				#Base movement speed attribute.
+				#Range: 0.0 ~ 5.0
+				movementSpeed = 0.38
+				#Base melee attack damage.
+				#Range: 0.0 ~ 100000.0
+				attackDamage = 4.0
+				#Base armor points.
+				#Range: 0.0 ~ 100000.0
+				armor = 4.0
+				#Base follow range (also affects AI awareness).
+				#Range: 0.0 ~ 256.0
+				followRange = 96.0
+				#Base knockback resistance (0-1 typical).
+				#Range: 0.0 ~ 1.0
+				knockbackResistance = 0.0
+
+		[android.tiers.model_b_orange]
+			#Display name for this tier (used for item + entity name when not renamed).
+			displayName = "Android Model B"
+			#Overlay tint color (0xRRGGBB).
+			#Range: 0 ~ 16777215
+			overlayColor = 16753920
+
+			[android.tiers.model_b_orange.stats]
+				#Base max health for this tier.
+				#NOTE: Minecraft's vanilla MAX_HEALTH attribute clamps to 1024.0.
+				#Values above 1024 will be clamped in-game.
+				#Range: 1.0 ~ 1024.0
+				maxHealth = 150.0
+				#Base movement speed attribute.
+				#Range: 0.0 ~ 5.0
+				movementSpeed = 0.38
+				#Base melee attack damage.
+				#Range: 0.0 ~ 100000.0
+				attackDamage = 6.0
+				#Base armor points.
+				#Range: 0.0 ~ 100000.0
+				armor = 6.0
+				#Base follow range (also affects AI awareness).
+				#Range: 0.0 ~ 256.0
+				followRange = 96.0
+				#Base knockback resistance (0-1 typical).
+				#Range: 0.0 ~ 1.0
+				knockbackResistance = 0.0
+
+		[android.tiers.model_c_yellow]
+			#Display name for this tier (used for item + entity name when not renamed).
+			displayName = "Android Model C"
+			#Overlay tint color (0xRRGGBB).
+			#Range: 0 ~ 16777215
+			overlayColor = 16776960
+
+			[android.tiers.model_c_yellow.stats]
+				#Base max health for this tier.
+				#NOTE: Minecraft's vanilla MAX_HEALTH attribute clamps to 1024.0.
+				#Values above 1024 will be clamped in-game.
+				#Range: 1.0 ~ 1024.0
+				maxHealth = 250.0
+				#Base movement speed attribute.
+				#Range: 0.0 ~ 5.0
+				movementSpeed = 0.38
+				#Base melee attack damage.
+				#Range: 0.0 ~ 100000.0
+				attackDamage = 8.0
+				#Base armor points.
+				#Range: 0.0 ~ 100000.0
+				armor = 8.0
+				#Base follow range (also affects AI awareness).
+				#Range: 0.0 ~ 256.0
+				followRange = 96.0
+				#Base knockback resistance (0-1 typical).
+				#Range: 0.0 ~ 1.0
+				knockbackResistance = 0.0
+
+		[android.tiers.model_d_green]
+			#Display name for this tier (used for item + entity name when not renamed).
+			displayName = "Android Model D"
+			#Overlay tint color (0xRRGGBB).
+			#Range: 0 ~ 16777215
+			overlayColor = 65280
+
+			[android.tiers.model_d_green.stats]
+				#Base max health for this tier.
+				#NOTE: Minecraft's vanilla MAX_HEALTH attribute clamps to 1024.0.
+				#Values above 1024 will be clamped in-game.
+				#Range: 1.0 ~ 1024.0
+				maxHealth = 350.0
+				#Base movement speed attribute.
+				#Range: 0.0 ~ 5.0
+				movementSpeed = 0.38
+				#Base melee attack damage.
+				#Range: 0.0 ~ 100000.0
+				attackDamage = 10.0
+				#Base armor points.
+				#Range: 0.0 ~ 100000.0
+				armor = 10.0
+				#Base follow range (also affects AI awareness).
+				#Range: 0.0 ~ 256.0
+				followRange = 96.0
+				#Base knockback resistance (0-1 typical).
+				#Range: 0.0 ~ 1.0
+				knockbackResistance = 0.0
+
+		[android.tiers.model_e_blue]
+			#Display name for this tier (used for item + entity name when not renamed).
+			displayName = "Android Model E"
+			#Overlay tint color (0xRRGGBB).
+			#Range: 0 ~ 16777215
+			overlayColor = 255
+
+			[android.tiers.model_e_blue.stats]
+				#Base max health for this tier.
+				#NOTE: Minecraft's vanilla MAX_HEALTH attribute clamps to 1024.0.
+				#Values above 1024 will be clamped in-game.
+				#Range: 1.0 ~ 1024.0
+				maxHealth = 500.0
+				#Base movement speed attribute.
+				#Range: 0.0 ~ 5.0
+				movementSpeed = 0.38
+				#Base melee attack damage.
+				#Range: 0.0 ~ 100000.0
+				attackDamage = 12.0
+				#Base armor points.
+				#Range: 0.0 ~ 100000.0
+				armor = 12.0
+				#Base follow range (also affects AI awareness).
+				#Range: 0.0 ~ 256.0
+				followRange = 96.0
+				#Base knockback resistance (0-1 typical).
+				#Range: 0.0 ~ 1.0
+				knockbackResistance = 0.0
+
+		[android.tiers.model_f_indigo]
+			#Display name for this tier (used for item + entity name when not renamed).
+			displayName = "Android Model F"
+			#Overlay tint color (0xRRGGBB).
+			#Range: 0 ~ 16777215
+			overlayColor = 4915330
+
+			[android.tiers.model_f_indigo.stats]
+				#Base max health for this tier.
+				#NOTE: Minecraft's vanilla MAX_HEALTH attribute clamps to 1024.0.
+				#Values above 1024 will be clamped in-game.
+				#Range: 1.0 ~ 1024.0
+				maxHealth = 600.0
+				#Base movement speed attribute.
+				#Range: 0.0 ~ 5.0
+				movementSpeed = 0.38
+				#Base melee attack damage.
+				#Range: 0.0 ~ 100000.0
+				attackDamage = 14.0
+				#Base armor points.
+				#Range: 0.0 ~ 100000.0
+				armor = 14.0
+				#Base follow range (also affects AI awareness).
+				#Range: 0.0 ~ 256.0
+				followRange = 96.0
+				#Base knockback resistance (0-1 typical).
+				#Range: 0.0 ~ 1.0
+				knockbackResistance = 0.0
+
+		[android.tiers.model_g_violet]
+			#Display name for this tier (used for item + entity name when not renamed).
+			displayName = "Android Model G"
+			#Overlay tint color (0xRRGGBB).
+			#Range: 0 ~ 16777215
+			overlayColor = 9371903
+
+			[android.tiers.model_g_violet.stats]
+				#Base max health for this tier.
+				#NOTE: Minecraft's vanilla MAX_HEALTH attribute clamps to 1024.0.
+				#Values above 1024 will be clamped in-game.
+				#Range: 1.0 ~ 1024.0
+				maxHealth = 700.0
+				#Base movement speed attribute.
+				#Range: 0.0 ~ 5.0
+				movementSpeed = 0.38
+				#Base melee attack damage.
+				#Range: 0.0 ~ 100000.0
+				attackDamage = 16.0
+				#Base armor points.
+				#Range: 0.0 ~ 100000.0
+				armor = 16.0
+				#Base follow range (also affects AI awareness).
+				#Range: 0.0 ~ 256.0
+				followRange = 96.0
+				#Base knockback resistance (0-1 typical).
+				#Range: 0.0 ~ 1.0
+				knockbackResistance = 0.0
+
+		[android.tiers.model_h_white]
+			#Display name for this tier (used for item + entity name when not renamed).
+			displayName = "Android Model H"
+			#Overlay tint color (0xRRGGBB).
+			#Range: 0 ~ 16777215
+			overlayColor = 16777215
+
+			[android.tiers.model_h_white.stats]
+				#Base max health for this tier.
+				#NOTE: Minecraft's vanilla MAX_HEALTH attribute clamps to 1024.0.
+				#Values above 1024 will be clamped in-game.
+				#Range: 1.0 ~ 1024.0
+				maxHealth = 850.0
+				#Base movement speed attribute.
+				#Range: 0.0 ~ 5.0
+				movementSpeed = 0.38
+				#Base melee attack damage.
+				#Range: 0.0 ~ 100000.0
+				attackDamage = 18.0
+				#Base armor points.
+				#Range: 0.0 ~ 100000.0
+				armor = 18.0
+				#Base follow range (also affects AI awareness).
+				#Range: 0.0 ~ 256.0
+				followRange = 96.0
+				#Base knockback resistance (0-1 typical).
+				#Range: 0.0 ~ 1.0
+				knockbackResistance = 0.0
+
+		[android.tiers.model_i_black]
+			#Display name for this tier (used for item + entity name when not renamed).
+			displayName = "Android Model I"
+			#Overlay tint color (0xRRGGBB).
+			#Range: 0 ~ 16777215
+			overlayColor = 0
+
+			[android.tiers.model_i_black.stats]
+				#Base max health for this tier.
+				#NOTE: Minecraft's vanilla MAX_HEALTH attribute clamps to 1024.0.
+				#Values above 1024 will be clamped in-game.
+				#Range: 1.0 ~ 1024.0
+				maxHealth = 1000.0
+				#Base movement speed attribute.
+				#Range: 0.0 ~ 5.0
+				movementSpeed = 0.38
+				#Base melee attack damage.
+				#Range: 0.0 ~ 100000.0
+				attackDamage = 20.0
+				#Base armor points.
+				#Range: 0.0 ~ 100000.0
+				armor = 20.0
+				#Base follow range (also affects AI awareness).
+				#Range: 0.0 ~ 256.0
+				followRange = 96.0
+				#Base knockback resistance (0-1 typical).
+				#Range: 0.0 ~ 1.0
+				knockbackResistance = 0.0
+
+	[android.debug]
+
+		[android.debug.shootTrace]
+			#If enabled, records a small in-memory ring buffer of TaCZ shooting decisions
+			#(why didn't we shoot) for NPCs and androids.
+			enabled = false
+			#Max trace entries stored per entity (NPC/android).
+			#Range: 1 ~ 500
+			maxEntries = 30
+			#If true, also records successful shots (can be noisy).
+			includeSuccessfulShots = false
+			#If true, also logs trace entries to the console as they are recorded.
+			logToConsole = false
+
+[factions]
+
+	[factions.alpha]
+		#Display name for this faction.
+		#Used in UI mods (e.g., Jade) and other UX surfaces; does not change the faction id.
+		displayName = "Alpha"
+
+		[factions.alpha.npc]
+
+			[factions.alpha.npc.stats]
+				#Base max health.
+				#NOTE: Minecraft's vanilla MAX_HEALTH attribute clamps to 1024.0.
+				#Values above 1024 will be clamped in-game.
+				#Range: 1.0 ~ 1024.0
+				maxHealth = 40.0
+				#Base movement speed attribute.
+				#Range: 0.0 ~ 5.0
+				movementSpeed = 0.23
+				#Base melee attack damage.
+				#Range: 0.0 ~ 100000.0
+				attackDamage = 2.0
+				#Base armor points.
+				#Range: 0.0 ~ 100000.0
+				armor = 0.0
+				#Base follow range (also affects AI awareness).
+				#Range: 0.0 ~ 256.0
+				followRange = 32.0
+				#Base knockback resistance (0-1 typical).
+				#Range: 0.0 ~ 1.0
+				knockbackResistance = 0.0
+
+			[factions.alpha.npc.loadout]
+				#Enable per-faction spawn loadouts (armor + preferred weapons).
+				enabled = true
+
+				[factions.alpha.npc.loadout.armor]
+					#If true, overwrite any existing armor on spawn. If false, only fills empty slots.
+					force = false
+					#Helmet spec.
+					#Format: '<item_id>' plus optional color tokens (DyeableLeatherItem only): 'color=#RRGGBB', 'color:0xRRGGBB'. Empty disables.
+					#Examples:
+					#- minecraft:iron_helmet
+					#- minecraft:leather_helmet color=#F43040
+					helmet = "minecraft:leather_helmet color=#FF0000"
+					#Chestplate spec.
+					#Format: '<item_id>' plus optional color tokens (DyeableLeatherItem only): 'color=#RRGGBB', 'color:0xRRGGBB'. Empty disables.
+					chestplate = "minecraft:leather_chestplate color=#FF0000"
+					#Leggings spec.
+					#Format: '<item_id>' plus optional color tokens (DyeableLeatherItem only): 'color=#RRGGBB', 'color:0xRRGGBB'. Empty disables.
+					leggings = "minecraft:leather_leggings color=#FF0000"
+					#Boots spec.
+					#Format: '<item_id>' plus optional color tokens (DyeableLeatherItem only): 'color=#RRGGBB', 'color:0xRRGGBB'. Empty disables.
+					boots = "minecraft:leather_boots color=#FF0000"
+					#Offhand item spec.
+					#Format: '<item_id>' plus optional color tokens (DyeableLeatherItem only): 'color=#RRGGBB', 'color:0xRRGGBB'. Empty disables.
+					#Examples:
+					#- minecraft:shield
+					#- minecraft:totem_of_undying
+					#- minecraft:torch
+					offhand = ""
+
+				[factions.alpha.npc.loadout.weapons]
+					#Preferred vanilla/modded item ids for this faction to spawn with in MAIN HAND.
+					#Examples: 'minecraft:iron_sword', 'minecraft:bow', 'minecraft:crossbow'.
+					#If non-empty, NPCs will pick ONLY from this pool and will not be given TaCZ guns.
+					#NPCs do not require ammo for bows/crossbows (they behave like skeletons/pillagers).
+					preferredItemPool = []
+					#Preferred TaCZ gun ids for this faction (e.g. 'tacz:ak47').
+					#If non-empty, NPCs will pick from this pool (still obeys weaponRules allow/deny).
+					#If empty, NPCs fall back to a random allowed gun.
+					preferredGunPool = []
+
+			[factions.alpha.npc.spawn]
+				#If true, this faction can be selected for natural NPC spawns.
+				enabled = true
+				#Relative spawn weight for this faction.
+				#All enabled faction weights are summed to determine the biome spawn weight,
+				#and natural spawn groups will pick a faction using these relative weights.
+				#Range: 0 ~ 1000
+				weight = 5
+				#Per-faction spawn weight multiplier.
+				#EffectiveWeight = round(weight * weightMultiplier).
+				#Use this as a per-faction density dial.
+				#Range: 0.0 ~ 100.0
+				weightMultiplier = 1.0
+				#Minimum group size for this faction's natural spawns.
+				#The biome spawn entry is shared across factions; actual group size is derived
+				#from enabled factions for the biome.
+				#Range: 1 ~ 32
+				minGroupSize = 2
+				#Maximum group size for this faction's natural spawns.
+				#The biome spawn entry is shared across factions; actual group size is derived
+				#from enabled factions for the biome.
+				#Range: 1 ~ 32
+				maxGroupSize = 6
+				#Dimension whitelist for this faction's natural spawns.
+				#Entries are dimension ids, e.g. 'minecraft:overworld', 'minecraft:the_nether', 'minecraft:the_end'.
+				#Default is overworld-only.
+				dimensionAllowlist = ["minecraft:overworld"]
+				#Biome TAG allowlist for this faction's natural spawns.
+				#Entries must be biome tag ids, recommended format '#namespace:path' (the leading '#' is optional).
+				#If empty, all biomes are allowed unless denied by biomeTagDenylist.
+				#Defaults include '#minecraft:is_overworld' plus a handful of common vanilla tags as examples.
+				#Examples: '#minecraft:is_forest', '#minecraft:is_jungle', '#minecraft:is_desert', '#minecraft:is_lush_caves'.
+				biomeTagAllowlist = ["#minecraft:is_overworld", "#minecraft:is_forest", "#minecraft:is_jungle", "#minecraft:is_desert", "#minecraft:is_savanna", "#minecraft:is_taiga", "#minecraft:is_badlands", "#minecraft:is_mountain", "#minecraft:is_river", "#minecraft:is_ocean", "#minecraft:is_lush_caves", "#minecraft:is_dripstone_caves"]
+				#Biome TAG denylist for this faction's natural spawns.
+				#Defaults exclude the deep dark using tags for maximum mod compatibility.
+				#Entries must be biome tag ids, recommended format '#namespace:path' (the leading '#' is optional).
+				#Example: '#minecraft:is_deep_dark'.
+				biomeTagDenylist = ["#minecraft:is_deep_dark"]
+
+			[factions.alpha.npc.weaponRules]
+				#If enabled, NPC will never use guns whose TaCZ gun id is in the denylist (takes precedence over allowlist).
+				denylistEnabled = true
+				#TaCZ gun ids to block.
+				#Default blocks the RPG7 rocket launcher: 'tacz:rpg7'.
+				denylist = ["tacz:rpg7"]
+				#If enabled, NPC can only use guns whose TaCZ gun id is in the allowlist (denylist still applies).
+				allowlistEnabled = false
+				#TaCZ gun ids to allow, e.g. 'tacz:ak47'.
+				#Leave empty by default and enable allowlist only for strict servers.
+				allowlist = []
+
+			[factions.alpha.npc.tacz]
+				#Gun damage multiplier for Humanoid NPCs in this faction when they hurt an entity using TaCZ.
+				#1.0 = normal damage, 0.75 = 75% damage, 0.0 = no damage.
+				#This scales the damage at hit-time via TaCZ's EntityHurtByGunEvent.Pre and does NOT modify gun items,
+				#so dropped guns will still do normal player damage.
+				#Range: 0.0 ~ 1.0
+				damageMultiplier = 1.0
+				#Maximum shooting/engagement range (blocks).
+				#Range: 0.0 ~ 256.0
+				maxRange = 96.0
+				#If true, requires line-of-sight to shoot.
+				requireLineOfSight = true
+				#How long to keep pursuing after losing line-of-sight (ticks).
+				#Range: 0 ~ 400
+				maxLostSightTicks = 40
+				#Try to move closer until within this distance (blocks).
+				#Range: 0.0 ~ 256.0
+				approachRange = 32.0
+				#Extra buffer around approachRange to reduce jittery movement (blocks).
+				#Range: 0.0 ~ 64.0
+				approachRangeHysteresis = 7.5
+				#Movement speed multiplier while engaging with a gun.
+				#Range: 0.0 ~ 4.0
+				moveSpeed = 1.1
+				#Strafe speed while engaging (0 disables strafing).
+				#Range: 0.0 ~ 2.0
+				strafeSpeed = 0.65
+				#Cooldown after melee before resuming gun behavior (ticks).
+				#Range: 0 ~ 400
+				meleeRecoveryTicks = 15
+				#Required TaCZ aiming progress [0.0-1.0] before attempting to shoot.
+				#0.0 disables this check.
+				#Range: 0.0 ~ 1.0
+				requiredAimProgress = 0.35
+				#Random aim jitter (degrees) applied when firing TaCZ guns.
+				#0 = perfectly accurate. Higher values make NPCs miss more at range.
+				#This is applied as small random yaw/pitch offsets when calling TaCZ shoot().
+				#Range: 0.0 ~ 45.0
+				shotInaccuracyDegrees = 6.0
+				#Maximum continuous firing time (ticks) before forcing a short reposition.
+				#This prevents NPCs getting stuck endlessly shooting into cover.
+				#0 disables. Applies only while stationary and actively shooting.
+				#Range: 0 ~ 1200
+				maxSustainedFireTicks = 100
+				#How long (ticks) to focus on repositioning after maxSustainedFireTicks triggers.
+				#During this window, the NPC moves to a lateral offset and does not attempt to shoot.
+				#0 disables the pause (not recommended if maxSustainedFireTicks > 0).
+				#Range: 0 ~ 400
+				repositionAfterSustainedFireTicks = 40
+				#How often (ticks) the NPC attempts a gun action (shoot/reload/bolt/etc) while engaging.
+				#1 = every tick, 2 = every other tick, etc. Matches old-mod tuning.
+				#Range: 1 ~ 200
+				shootAttemptIntervalTicks = 1
+				#Minimum delay (ticks) applied after ANY successful TaCZ shot.
+				#This is a hard cap for fire rate and helps prevent close-range rapid-fire glitches.
+				#0 disables. Applied in addition to TaCZ native cooldowns (and combined with per-gun-type extra delays).
+				#Range: 0 ~ 200
+				minPostSuccessShotDelayTicks = 0
+
+				[factions.alpha.npc.tacz.delays]
+					#If true, applies extra delay ticks AFTER a successful TaCZ shot based on the gun index 'type'.
+					#This is the old-mod behavior used to slow down RPG/sniper style weapons.
+					#Disable to rely only on TaCZ's native cooldowns.
+					extraShotDelayEnabled = true
+					#Optional extra delay (ticks) added AFTER a successful shot, based on the TaCZ gun index 'type'.
+					#Format: 'type=ticks'. Defaults are old-mod proven values.
+					#Examples: 'rpg=200', 'launcher=200', 'sniper=80', 'shotgun=50'.
+					#NOTE: TaCZ uses multiple type strings (e.g. both 'rpg' and 'launcher'), so keeping both is intentional.
+					extraShotDelayTicksByGunType = ["rpg=200", "launcher=200", "sniper=80", "shotgun=50"]
+
+			[factions.alpha.npc.targeting]
+				#Enable per-faction targeting rules for humanoid NPCs.
+				enabled = true
+				#If true, this faction will retaliate when attacked by members of the SAME faction.
+				#If false (default), friendly-fire does not trigger retaliation/assist behavior.
+				retaliateOnFriendlyFire = false
+				#If false, TaCZ gun damage from this faction will NOT harm Humanoid NPCs of the same faction.
+				#This only affects TaCZ gun/bullet damage (EntityHurtByGunEvent); it does not change melee/bow/explosion damage.
+				allowSameFactionGunDamage = false
+				#Allowlist of entity types this faction can target.
+				#Entries support:
+				#- special token 'player' (targets any Player)
+				#- special token 'monster' (targets any Monster)
+				#- entity type id, e.g. 'minecraft:zombie'
+				#- tag reference, e.g. '#minecraft:skeletons'
+				allowlist = ["player"]
+				#Faction ids (paths) of humanoid NPC factions this faction will attack.
+				#This is evaluated only when the target is another Humanoid NPC.
+				#Default is: all other built-in factions (so factions are hostile to each other).
+				#Example: ["bravo", "charlie"]
+				#To disable inter-faction hostility for this faction, set this list to empty.
+				enemyFactions = ["bravo", "charlie", "delta", "echo", "foxtrot", "golf", "hotel", "india"]
+				#Denylist of entity types this faction will never target.
+				#Same formats as allowlist.
+				denylist = []
+
+			[factions.alpha.npc.nameplate]
+				#If true, NPCs will be given a custom name (their faction display name).
+				#This makes the name appear when hovered (Minecraft-style).
+				#If false (default), NPCs have no hover label for immersion.
+				enabled = false
+				#If true, NPC custom names are ALWAYS visible (not just on hover).
+				#Only applies when nameplate.enabled=true.
+				#This section is unrelated to TaCZ firing cadence.
+				visible = false
+
+			[factions.alpha.npc.loot]
+				#If enabled, this faction rolls and drops each configured loot entry on NPC death.
+				#Each entry drops a random amount between min and max (inclusive).
+				#Use min=0 to make an entry optional.
+				enabled = true
+
+				[factions.alpha.npc.loot.entry1]
+					#Item id to drop (e.g. 'minecraft:iron_ingot'). Empty disables this entry.
+					item = "minecraft:oak_log"
+					#Minimum amount to drop (0-64).
+					#Range: 0 ~ 64
+					min = 1
+					#Maximum amount to drop (0-64).
+					#Range: 0 ~ 64
+					max = 8
+
+				[factions.alpha.npc.loot.entry2]
+					#Item id to drop (e.g. 'minecraft:iron_ingot'). Empty disables this entry.
+					item = "minecraft:coal"
+					#Minimum amount to drop (0-64).
+					#Range: 0 ~ 64
+					min = 0
+					#Maximum amount to drop (0-64).
+					#Range: 0 ~ 64
+					max = 6
+
+				[factions.alpha.npc.loot.entry3]
+					#Item id to drop (e.g. 'minecraft:iron_ingot'). Empty disables this entry.
+					item = "minecraft:iron_ingot"
+					#Minimum amount to drop (0-64).
+					#Range: 0 ~ 64
+					min = 0
+					#Maximum amount to drop (0-64).
+					#Range: 0 ~ 64
+					max = 4
+
+	[factions.bravo]
+		#Display name for this faction.
+		#Used in UI mods (e.g., Jade) and other UX surfaces; does not change the faction id.
+		displayName = "Bravo"
+
+		[factions.bravo.npc]
+
+			[factions.bravo.npc.stats]
+				#Base max health.
+				#NOTE: Minecraft's vanilla MAX_HEALTH attribute clamps to 1024.0.
+				#Values above 1024 will be clamped in-game.
+				#Range: 1.0 ~ 1024.0
+				maxHealth = 40.0
+				#Base movement speed attribute.
+				#Range: 0.0 ~ 5.0
+				movementSpeed = 0.23
+				#Base melee attack damage.
+				#Range: 0.0 ~ 100000.0
+				attackDamage = 2.0
+				#Base armor points.
+				#Range: 0.0 ~ 100000.0
+				armor = 0.0
+				#Base follow range (also affects AI awareness).
+				#Range: 0.0 ~ 256.0
+				followRange = 32.0
+				#Base knockback resistance (0-1 typical).
+				#Range: 0.0 ~ 1.0
+				knockbackResistance = 0.0
+
+			[factions.bravo.npc.loadout]
+				#Enable per-faction spawn loadouts (armor + preferred weapons).
+				enabled = true
+
+				[factions.bravo.npc.loadout.armor]
+					#If true, overwrite any existing armor on spawn. If false, only fills empty slots.
+					force = false
+					#Helmet spec.
+					#Format: '<item_id>' plus optional color tokens (DyeableLeatherItem only): 'color=#RRGGBB', 'color:0xRRGGBB'. Empty disables.
+					#Examples:
+					#- minecraft:iron_helmet
+					#- minecraft:leather_helmet color=#F43040
+					helmet = "minecraft:leather_helmet color=#FFA500"
+					#Chestplate spec.
+					#Format: '<item_id>' plus optional color tokens (DyeableLeatherItem only): 'color=#RRGGBB', 'color:0xRRGGBB'. Empty disables.
+					chestplate = "minecraft:leather_chestplate color=#FFA500"
+					#Leggings spec.
+					#Format: '<item_id>' plus optional color tokens (DyeableLeatherItem only): 'color=#RRGGBB', 'color:0xRRGGBB'. Empty disables.
+					leggings = "minecraft:leather_leggings color=#FFA500"
+					#Boots spec.
+					#Format: '<item_id>' plus optional color tokens (DyeableLeatherItem only): 'color=#RRGGBB', 'color:0xRRGGBB'. Empty disables.
+					boots = "minecraft:leather_boots color=#FFA500"
+					#Offhand item spec.
+					#Format: '<item_id>' plus optional color tokens (DyeableLeatherItem only): 'color=#RRGGBB', 'color:0xRRGGBB'. Empty disables.
+					#Examples:
+					#- minecraft:shield
+					#- minecraft:totem_of_undying
+					#- minecraft:torch
+					offhand = ""
+
+				[factions.bravo.npc.loadout.weapons]
+					#Preferred vanilla/modded item ids for this faction to spawn with in MAIN HAND.
+					#Examples: 'minecraft:iron_sword', 'minecraft:bow', 'minecraft:crossbow'.
+					#If non-empty, NPCs will pick ONLY from this pool and will not be given TaCZ guns.
+					#NPCs do not require ammo for bows/crossbows (they behave like skeletons/pillagers).
+					preferredItemPool = []
+					#Preferred TaCZ gun ids for this faction (e.g. 'tacz:ak47').
+					#If non-empty, NPCs will pick from this pool (still obeys weaponRules allow/deny).
+					#If empty, NPCs fall back to a random allowed gun.
+					preferredGunPool = []
+
+			[factions.bravo.npc.spawn]
+				#If true, this faction can be selected for natural NPC spawns.
+				enabled = true
+				#Relative spawn weight for this faction.
+				#All enabled faction weights are summed to determine the biome spawn weight,
+				#and natural spawn groups will pick a faction using these relative weights.
+				#Range: 0 ~ 1000
+				weight = 5
+				#Per-faction spawn weight multiplier.
+				#EffectiveWeight = round(weight * weightMultiplier).
+				#Use this as a per-faction density dial.
+				#Range: 0.0 ~ 100.0
+				weightMultiplier = 1.0
+				#Minimum group size for this faction's natural spawns.
+				#The biome spawn entry is shared across factions; actual group size is derived
+				#from enabled factions for the biome.
+				#Range: 1 ~ 32
+				minGroupSize = 2
+				#Maximum group size for this faction's natural spawns.
+				#The biome spawn entry is shared across factions; actual group size is derived
+				#from enabled factions for the biome.
+				#Range: 1 ~ 32
+				maxGroupSize = 6
+				#Dimension whitelist for this faction's natural spawns.
+				#Entries are dimension ids, e.g. 'minecraft:overworld', 'minecraft:the_nether', 'minecraft:the_end'.
+				#Default is overworld-only.
+				dimensionAllowlist = ["minecraft:overworld"]
+				#Biome TAG allowlist for this faction's natural spawns.
+				#Entries must be biome tag ids, recommended format '#namespace:path' (the leading '#' is optional).
+				#If empty, all biomes are allowed unless denied by biomeTagDenylist.
+				#Defaults include '#minecraft:is_overworld' plus a handful of common vanilla tags as examples.
+				#Examples: '#minecraft:is_forest', '#minecraft:is_jungle', '#minecraft:is_desert', '#minecraft:is_lush_caves'.
+				biomeTagAllowlist = ["#minecraft:is_overworld", "#minecraft:is_forest", "#minecraft:is_jungle", "#minecraft:is_desert", "#minecraft:is_savanna", "#minecraft:is_taiga", "#minecraft:is_badlands", "#minecraft:is_mountain", "#minecraft:is_river", "#minecraft:is_ocean", "#minecraft:is_lush_caves", "#minecraft:is_dripstone_caves"]
+				#Biome TAG denylist for this faction's natural spawns.
+				#Defaults exclude the deep dark using tags for maximum mod compatibility.
+				#Entries must be biome tag ids, recommended format '#namespace:path' (the leading '#' is optional).
+				#Example: '#minecraft:is_deep_dark'.
+				biomeTagDenylist = ["#minecraft:is_deep_dark"]
+
+			[factions.bravo.npc.weaponRules]
+				#If enabled, NPC will never use guns whose TaCZ gun id is in the denylist (takes precedence over allowlist).
+				denylistEnabled = true
+				#TaCZ gun ids to block.
+				#Default blocks the RPG7 rocket launcher: 'tacz:rpg7'.
+				denylist = ["tacz:rpg7"]
+				#If enabled, NPC can only use guns whose TaCZ gun id is in the allowlist (denylist still applies).
+				allowlistEnabled = false
+				#TaCZ gun ids to allow, e.g. 'tacz:ak47'.
+				#Leave empty by default and enable allowlist only for strict servers.
+				allowlist = []
+
+			[factions.bravo.npc.tacz]
+				#Gun damage multiplier for Humanoid NPCs in this faction when they hurt an entity using TaCZ.
+				#1.0 = normal damage, 0.75 = 75% damage, 0.0 = no damage.
+				#This scales the damage at hit-time via TaCZ's EntityHurtByGunEvent.Pre and does NOT modify gun items,
+				#so dropped guns will still do normal player damage.
+				#Range: 0.0 ~ 1.0
+				damageMultiplier = 1.0
+				#Maximum shooting/engagement range (blocks).
+				#Range: 0.0 ~ 256.0
+				maxRange = 96.0
+				#If true, requires line-of-sight to shoot.
+				requireLineOfSight = true
+				#How long to keep pursuing after losing line-of-sight (ticks).
+				#Range: 0 ~ 400
+				maxLostSightTicks = 40
+				#Try to move closer until within this distance (blocks).
+				#Range: 0.0 ~ 256.0
+				approachRange = 32.0
+				#Extra buffer around approachRange to reduce jittery movement (blocks).
+				#Range: 0.0 ~ 64.0
+				approachRangeHysteresis = 7.5
+				#Movement speed multiplier while engaging with a gun.
+				#Range: 0.0 ~ 4.0
+				moveSpeed = 1.1
+				#Strafe speed while engaging (0 disables strafing).
+				#Range: 0.0 ~ 2.0
+				strafeSpeed = 0.65
+				#Cooldown after melee before resuming gun behavior (ticks).
+				#Range: 0 ~ 400
+				meleeRecoveryTicks = 15
+				#Required TaCZ aiming progress [0.0-1.0] before attempting to shoot.
+				#0.0 disables this check.
+				#Range: 0.0 ~ 1.0
+				requiredAimProgress = 0.35
+				#Random aim jitter (degrees) applied when firing TaCZ guns.
+				#0 = perfectly accurate. Higher values make NPCs miss more at range.
+				#This is applied as small random yaw/pitch offsets when calling TaCZ shoot().
+				#Range: 0.0 ~ 45.0
+				shotInaccuracyDegrees = 6.0
+				#Maximum continuous firing time (ticks) before forcing a short reposition.
+				#This prevents NPCs getting stuck endlessly shooting into cover.
+				#0 disables. Applies only while stationary and actively shooting.
+				#Range: 0 ~ 1200
+				maxSustainedFireTicks = 100
+				#How long (ticks) to focus on repositioning after maxSustainedFireTicks triggers.
+				#During this window, the NPC moves to a lateral offset and does not attempt to shoot.
+				#0 disables the pause (not recommended if maxSustainedFireTicks > 0).
+				#Range: 0 ~ 400
+				repositionAfterSustainedFireTicks = 40
+				#How often (ticks) the NPC attempts a gun action (shoot/reload/bolt/etc) while engaging.
+				#1 = every tick, 2 = every other tick, etc. Matches old-mod tuning.
+				#Range: 1 ~ 200
+				shootAttemptIntervalTicks = 1
+				#Minimum delay (ticks) applied after ANY successful TaCZ shot.
+				#This is a hard cap for fire rate and helps prevent close-range rapid-fire glitches.
+				#0 disables. Applied in addition to TaCZ native cooldowns (and combined with per-gun-type extra delays).
+				#Range: 0 ~ 200
+				minPostSuccessShotDelayTicks = 0
+
+				[factions.bravo.npc.tacz.delays]
+					#If true, applies extra delay ticks AFTER a successful TaCZ shot based on the gun index 'type'.
+					#This is the old-mod behavior used to slow down RPG/sniper style weapons.
+					#Disable to rely only on TaCZ's native cooldowns.
+					extraShotDelayEnabled = true
+					#Optional extra delay (ticks) added AFTER a successful shot, based on the TaCZ gun index 'type'.
+					#Format: 'type=ticks'. Defaults are old-mod proven values.
+					#Examples: 'rpg=200', 'launcher=200', 'sniper=80', 'shotgun=50'.
+					#NOTE: TaCZ uses multiple type strings (e.g. both 'rpg' and 'launcher'), so keeping both is intentional.
+					extraShotDelayTicksByGunType = ["rpg=200", "launcher=200", "sniper=80", "shotgun=50"]
+
+			[factions.bravo.npc.targeting]
+				#Enable per-faction targeting rules for humanoid NPCs.
+				enabled = true
+				#If true, this faction will retaliate when attacked by members of the SAME faction.
+				#If false (default), friendly-fire does not trigger retaliation/assist behavior.
+				retaliateOnFriendlyFire = false
+				#If false, TaCZ gun damage from this faction will NOT harm Humanoid NPCs of the same faction.
+				#This only affects TaCZ gun/bullet damage (EntityHurtByGunEvent); it does not change melee/bow/explosion damage.
+				allowSameFactionGunDamage = false
+				#Allowlist of entity types this faction can target.
+				#Entries support:
+				#- special token 'player' (targets any Player)
+				#- special token 'monster' (targets any Monster)
+				#- entity type id, e.g. 'minecraft:zombie'
+				#- tag reference, e.g. '#minecraft:skeletons'
+				allowlist = ["player"]
+				#Faction ids (paths) of humanoid NPC factions this faction will attack.
+				#This is evaluated only when the target is another Humanoid NPC.
+				#Default is: all other built-in factions (so factions are hostile to each other).
+				#Example: ["bravo", "charlie"]
+				#To disable inter-faction hostility for this faction, set this list to empty.
+				enemyFactions = ["alpha", "charlie", "delta", "echo", "foxtrot", "golf", "hotel", "india"]
+				#Denylist of entity types this faction will never target.
+				#Same formats as allowlist.
+				denylist = []
+
+			[factions.bravo.npc.nameplate]
+				#If true, NPCs will be given a custom name (their faction display name).
+				#This makes the name appear when hovered (Minecraft-style).
+				#If false (default), NPCs have no hover label for immersion.
+				enabled = false
+				#If true, NPC custom names are ALWAYS visible (not just on hover).
+				#Only applies when nameplate.enabled=true.
+				#This section is unrelated to TaCZ firing cadence.
+				visible = false
+
+			[factions.bravo.npc.loot]
+				#If enabled, this faction rolls and drops each configured loot entry on NPC death.
+				#Each entry drops a random amount between min and max (inclusive).
+				#Use min=0 to make an entry optional.
+				enabled = true
+
+				[factions.bravo.npc.loot.entry1]
+					#Item id to drop (e.g. 'minecraft:iron_ingot'). Empty disables this entry.
+					item = "minecraft:spruce_log"
+					#Minimum amount to drop (0-64).
+					#Range: 0 ~ 64
+					min = 1
+					#Maximum amount to drop (0-64).
+					#Range: 0 ~ 64
+					max = 8
+
+				[factions.bravo.npc.loot.entry2]
+					#Item id to drop (e.g. 'minecraft:iron_ingot'). Empty disables this entry.
+					item = "minecraft:flint"
+					#Minimum amount to drop (0-64).
+					#Range: 0 ~ 64
+					min = 0
+					#Maximum amount to drop (0-64).
+					#Range: 0 ~ 64
+					max = 4
+
+				[factions.bravo.npc.loot.entry3]
+					#Item id to drop (e.g. 'minecraft:iron_ingot'). Empty disables this entry.
+					item = "minecraft:redstone"
+					#Minimum amount to drop (0-64).
+					#Range: 0 ~ 64
+					min = 0
+					#Maximum amount to drop (0-64).
+					#Range: 0 ~ 64
+					max = 10
+
+	[factions.charlie]
+		#Display name for this faction.
+		#Used in UI mods (e.g., Jade) and other UX surfaces; does not change the faction id.
+		displayName = "Charlie"
+
+		[factions.charlie.npc]
+
+			[factions.charlie.npc.stats]
+				#Base max health.
+				#NOTE: Minecraft's vanilla MAX_HEALTH attribute clamps to 1024.0.
+				#Values above 1024 will be clamped in-game.
+				#Range: 1.0 ~ 1024.0
+				maxHealth = 40.0
+				#Base movement speed attribute.
+				#Range: 0.0 ~ 5.0
+				movementSpeed = 0.23
+				#Base melee attack damage.
+				#Range: 0.0 ~ 100000.0
+				attackDamage = 2.0
+				#Base armor points.
+				#Range: 0.0 ~ 100000.0
+				armor = 0.0
+				#Base follow range (also affects AI awareness).
+				#Range: 0.0 ~ 256.0
+				followRange = 32.0
+				#Base knockback resistance (0-1 typical).
+				#Range: 0.0 ~ 1.0
+				knockbackResistance = 0.0
+
+			[factions.charlie.npc.loadout]
+				#Enable per-faction spawn loadouts (armor + preferred weapons).
+				enabled = true
+
+				[factions.charlie.npc.loadout.armor]
+					#If true, overwrite any existing armor on spawn. If false, only fills empty slots.
+					force = false
+					#Helmet spec.
+					#Format: '<item_id>' plus optional color tokens (DyeableLeatherItem only): 'color=#RRGGBB', 'color:0xRRGGBB'. Empty disables.
+					#Examples:
+					#- minecraft:iron_helmet
+					#- minecraft:leather_helmet color=#F43040
+					helmet = "minecraft:leather_helmet color=#FFFF00"
+					#Chestplate spec.
+					#Format: '<item_id>' plus optional color tokens (DyeableLeatherItem only): 'color=#RRGGBB', 'color:0xRRGGBB'. Empty disables.
+					chestplate = "minecraft:leather_chestplate color=#FFFF00"
+					#Leggings spec.
+					#Format: '<item_id>' plus optional color tokens (DyeableLeatherItem only): 'color=#RRGGBB', 'color:0xRRGGBB'. Empty disables.
+					leggings = "minecraft:leather_leggings color=#FFFF00"
+					#Boots spec.
+					#Format: '<item_id>' plus optional color tokens (DyeableLeatherItem only): 'color=#RRGGBB', 'color:0xRRGGBB'. Empty disables.
+					boots = "minecraft:leather_boots color=#FFFF00"
+					#Offhand item spec.
+					#Format: '<item_id>' plus optional color tokens (DyeableLeatherItem only): 'color=#RRGGBB', 'color:0xRRGGBB'. Empty disables.
+					#Examples:
+					#- minecraft:shield
+					#- minecraft:totem_of_undying
+					#- minecraft:torch
+					offhand = ""
+
+				[factions.charlie.npc.loadout.weapons]
+					#Preferred vanilla/modded item ids for this faction to spawn with in MAIN HAND.
+					#Examples: 'minecraft:iron_sword', 'minecraft:bow', 'minecraft:crossbow'.
+					#If non-empty, NPCs will pick ONLY from this pool and will not be given TaCZ guns.
+					#NPCs do not require ammo for bows/crossbows (they behave like skeletons/pillagers).
+					preferredItemPool = []
+					#Preferred TaCZ gun ids for this faction (e.g. 'tacz:ak47').
+					#If non-empty, NPCs will pick from this pool (still obeys weaponRules allow/deny).
+					#If empty, NPCs fall back to a random allowed gun.
+					preferredGunPool = []
+
+			[factions.charlie.npc.spawn]
+				#If true, this faction can be selected for natural NPC spawns.
+				enabled = true
+				#Relative spawn weight for this faction.
+				#All enabled faction weights are summed to determine the biome spawn weight,
+				#and natural spawn groups will pick a faction using these relative weights.
+				#Range: 0 ~ 1000
+				weight = 5
+				#Per-faction spawn weight multiplier.
+				#EffectiveWeight = round(weight * weightMultiplier).
+				#Use this as a per-faction density dial.
+				#Range: 0.0 ~ 100.0
+				weightMultiplier = 1.0
+				#Minimum group size for this faction's natural spawns.
+				#The biome spawn entry is shared across factions; actual group size is derived
+				#from enabled factions for the biome.
+				#Range: 1 ~ 32
+				minGroupSize = 2
+				#Maximum group size for this faction's natural spawns.
+				#The biome spawn entry is shared across factions; actual group size is derived
+				#from enabled factions for the biome.
+				#Range: 1 ~ 32
+				maxGroupSize = 6
+				#Dimension whitelist for this faction's natural spawns.
+				#Entries are dimension ids, e.g. 'minecraft:overworld', 'minecraft:the_nether', 'minecraft:the_end'.
+				#Default is overworld-only.
+				dimensionAllowlist = ["minecraft:overworld"]
+				#Biome TAG allowlist for this faction's natural spawns.
+				#Entries must be biome tag ids, recommended format '#namespace:path' (the leading '#' is optional).
+				#If empty, all biomes are allowed unless denied by biomeTagDenylist.
+				#Defaults include '#minecraft:is_overworld' plus a handful of common vanilla tags as examples.
+				#Examples: '#minecraft:is_forest', '#minecraft:is_jungle', '#minecraft:is_desert', '#minecraft:is_lush_caves'.
+				biomeTagAllowlist = ["#minecraft:is_overworld", "#minecraft:is_forest", "#minecraft:is_jungle", "#minecraft:is_desert", "#minecraft:is_savanna", "#minecraft:is_taiga", "#minecraft:is_badlands", "#minecraft:is_mountain", "#minecraft:is_river", "#minecraft:is_ocean", "#minecraft:is_lush_caves", "#minecraft:is_dripstone_caves"]
+				#Biome TAG denylist for this faction's natural spawns.
+				#Defaults exclude the deep dark using tags for maximum mod compatibility.
+				#Entries must be biome tag ids, recommended format '#namespace:path' (the leading '#' is optional).
+				#Example: '#minecraft:is_deep_dark'.
+				biomeTagDenylist = ["#minecraft:is_deep_dark"]
+
+			[factions.charlie.npc.weaponRules]
+				#If enabled, NPC will never use guns whose TaCZ gun id is in the denylist (takes precedence over allowlist).
+				denylistEnabled = true
+				#TaCZ gun ids to block.
+				#Default blocks the RPG7 rocket launcher: 'tacz:rpg7'.
+				denylist = ["tacz:rpg7"]
+				#If enabled, NPC can only use guns whose TaCZ gun id is in the allowlist (denylist still applies).
+				allowlistEnabled = false
+				#TaCZ gun ids to allow, e.g. 'tacz:ak47'.
+				#Leave empty by default and enable allowlist only for strict servers.
+				allowlist = []
+
+			[factions.charlie.npc.tacz]
+				#Gun damage multiplier for Humanoid NPCs in this faction when they hurt an entity using TaCZ.
+				#1.0 = normal damage, 0.75 = 75% damage, 0.0 = no damage.
+				#This scales the damage at hit-time via TaCZ's EntityHurtByGunEvent.Pre and does NOT modify gun items,
+				#so dropped guns will still do normal player damage.
+				#Range: 0.0 ~ 1.0
+				damageMultiplier = 1.0
+				#Maximum shooting/engagement range (blocks).
+				#Range: 0.0 ~ 256.0
+				maxRange = 96.0
+				#If true, requires line-of-sight to shoot.
+				requireLineOfSight = true
+				#How long to keep pursuing after losing line-of-sight (ticks).
+				#Range: 0 ~ 400
+				maxLostSightTicks = 40
+				#Try to move closer until within this distance (blocks).
+				#Range: 0.0 ~ 256.0
+				approachRange = 32.0
+				#Extra buffer around approachRange to reduce jittery movement (blocks).
+				#Range: 0.0 ~ 64.0
+				approachRangeHysteresis = 7.5
+				#Movement speed multiplier while engaging with a gun.
+				#Range: 0.0 ~ 4.0
+				moveSpeed = 1.1
+				#Strafe speed while engaging (0 disables strafing).
+				#Range: 0.0 ~ 2.0
+				strafeSpeed = 0.65
+				#Cooldown after melee before resuming gun behavior (ticks).
+				#Range: 0 ~ 400
+				meleeRecoveryTicks = 15
+				#Required TaCZ aiming progress [0.0-1.0] before attempting to shoot.
+				#0.0 disables this check.
+				#Range: 0.0 ~ 1.0
+				requiredAimProgress = 0.35
+				#Random aim jitter (degrees) applied when firing TaCZ guns.
+				#0 = perfectly accurate. Higher values make NPCs miss more at range.
+				#This is applied as small random yaw/pitch offsets when calling TaCZ shoot().
+				#Range: 0.0 ~ 45.0
+				shotInaccuracyDegrees = 6.0
+				#Maximum continuous firing time (ticks) before forcing a short reposition.
+				#This prevents NPCs getting stuck endlessly shooting into cover.
+				#0 disables. Applies only while stationary and actively shooting.
+				#Range: 0 ~ 1200
+				maxSustainedFireTicks = 100
+				#How long (ticks) to focus on repositioning after maxSustainedFireTicks triggers.
+				#During this window, the NPC moves to a lateral offset and does not attempt to shoot.
+				#0 disables the pause (not recommended if maxSustainedFireTicks > 0).
+				#Range: 0 ~ 400
+				repositionAfterSustainedFireTicks = 40
+				#How often (ticks) the NPC attempts a gun action (shoot/reload/bolt/etc) while engaging.
+				#1 = every tick, 2 = every other tick, etc. Matches old-mod tuning.
+				#Range: 1 ~ 200
+				shootAttemptIntervalTicks = 1
+				#Minimum delay (ticks) applied after ANY successful TaCZ shot.
+				#This is a hard cap for fire rate and helps prevent close-range rapid-fire glitches.
+				#0 disables. Applied in addition to TaCZ native cooldowns (and combined with per-gun-type extra delays).
+				#Range: 0 ~ 200
+				minPostSuccessShotDelayTicks = 0
+
+				[factions.charlie.npc.tacz.delays]
+					#If true, applies extra delay ticks AFTER a successful TaCZ shot based on the gun index 'type'.
+					#This is the old-mod behavior used to slow down RPG/sniper style weapons.
+					#Disable to rely only on TaCZ's native cooldowns.
+					extraShotDelayEnabled = true
+					#Optional extra delay (ticks) added AFTER a successful shot, based on the TaCZ gun index 'type'.
+					#Format: 'type=ticks'. Defaults are old-mod proven values.
+					#Examples: 'rpg=200', 'launcher=200', 'sniper=80', 'shotgun=50'.
+					#NOTE: TaCZ uses multiple type strings (e.g. both 'rpg' and 'launcher'), so keeping both is intentional.
+					extraShotDelayTicksByGunType = ["rpg=200", "launcher=200", "sniper=80", "shotgun=50"]
+
+			[factions.charlie.npc.targeting]
+				#Enable per-faction targeting rules for humanoid NPCs.
+				enabled = true
+				#If true, this faction will retaliate when attacked by members of the SAME faction.
+				#If false (default), friendly-fire does not trigger retaliation/assist behavior.
+				retaliateOnFriendlyFire = false
+				#If false, TaCZ gun damage from this faction will NOT harm Humanoid NPCs of the same faction.
+				#This only affects TaCZ gun/bullet damage (EntityHurtByGunEvent); it does not change melee/bow/explosion damage.
+				allowSameFactionGunDamage = false
+				#Allowlist of entity types this faction can target.
+				#Entries support:
+				#- special token 'player' (targets any Player)
+				#- special token 'monster' (targets any Monster)
+				#- entity type id, e.g. 'minecraft:zombie'
+				#- tag reference, e.g. '#minecraft:skeletons'
+				allowlist = ["player"]
+				#Faction ids (paths) of humanoid NPC factions this faction will attack.
+				#This is evaluated only when the target is another Humanoid NPC.
+				#Default is: all other built-in factions (so factions are hostile to each other).
+				#Example: ["bravo", "charlie"]
+				#To disable inter-faction hostility for this faction, set this list to empty.
+				enemyFactions = ["alpha", "bravo", "delta", "echo", "foxtrot", "golf", "hotel", "india"]
+				#Denylist of entity types this faction will never target.
+				#Same formats as allowlist.
+				denylist = []
+
+			[factions.charlie.npc.nameplate]
+				#If true, NPCs will be given a custom name (their faction display name).
+				#This makes the name appear when hovered (Minecraft-style).
+				#If false (default), NPCs have no hover label for immersion.
+				enabled = false
+				#If true, NPC custom names are ALWAYS visible (not just on hover).
+				#Only applies when nameplate.enabled=true.
+				#This section is unrelated to TaCZ firing cadence.
+				visible = false
+
+			[factions.charlie.npc.loot]
+				#If enabled, this faction rolls and drops each configured loot entry on NPC death.
+				#Each entry drops a random amount between min and max (inclusive).
+				#Use min=0 to make an entry optional.
+				enabled = true
+
+				[factions.charlie.npc.loot.entry1]
+					#Item id to drop (e.g. 'minecraft:iron_ingot'). Empty disables this entry.
+					item = "minecraft:birch_log"
+					#Minimum amount to drop (0-64).
+					#Range: 0 ~ 64
+					min = 1
+					#Maximum amount to drop (0-64).
+					#Range: 0 ~ 64
+					max = 8
+
+				[factions.charlie.npc.loot.entry2]
+					#Item id to drop (e.g. 'minecraft:iron_ingot'). Empty disables this entry.
+					item = "minecraft:iron_ingot"
+					#Minimum amount to drop (0-64).
+					#Range: 0 ~ 64
+					min = 1
+					#Maximum amount to drop (0-64).
+					#Range: 0 ~ 64
+					max = 6
+
+				[factions.charlie.npc.loot.entry3]
+					#Item id to drop (e.g. 'minecraft:iron_ingot'). Empty disables this entry.
+					item = "minecraft:diamond"
+					#Minimum amount to drop (0-64).
+					#Range: 0 ~ 64
+					min = 0
+					#Maximum amount to drop (0-64).
+					#Range: 0 ~ 64
+					max = 1
+
+	[factions.delta]
+		#Display name for this faction.
+		#Used in UI mods (e.g., Jade) and other UX surfaces; does not change the faction id.
+		displayName = "Delta"
+
+		[factions.delta.npc]
+
+			[factions.delta.npc.stats]
+				#Base max health.
+				#NOTE: Minecraft's vanilla MAX_HEALTH attribute clamps to 1024.0.
+				#Values above 1024 will be clamped in-game.
+				#Range: 1.0 ~ 1024.0
+				maxHealth = 40.0
+				#Base movement speed attribute.
+				#Range: 0.0 ~ 5.0
+				movementSpeed = 0.23
+				#Base melee attack damage.
+				#Range: 0.0 ~ 100000.0
+				attackDamage = 2.0
+				#Base armor points.
+				#Range: 0.0 ~ 100000.0
+				armor = 0.0
+				#Base follow range (also affects AI awareness).
+				#Range: 0.0 ~ 256.0
+				followRange = 32.0
+				#Base knockback resistance (0-1 typical).
+				#Range: 0.0 ~ 1.0
+				knockbackResistance = 0.0
+
+			[factions.delta.npc.loadout]
+				#Enable per-faction spawn loadouts (armor + preferred weapons).
+				enabled = true
+
+				[factions.delta.npc.loadout.armor]
+					#If true, overwrite any existing armor on spawn. If false, only fills empty slots.
+					force = false
+					#Helmet spec.
+					#Format: '<item_id>' plus optional color tokens (DyeableLeatherItem only): 'color=#RRGGBB', 'color:0xRRGGBB'. Empty disables.
+					#Examples:
+					#- minecraft:iron_helmet
+					#- minecraft:leather_helmet color=#F43040
+					helmet = "minecraft:leather_helmet color=#00FF00"
+					#Chestplate spec.
+					#Format: '<item_id>' plus optional color tokens (DyeableLeatherItem only): 'color=#RRGGBB', 'color:0xRRGGBB'. Empty disables.
+					chestplate = "minecraft:leather_chestplate color=#00FF00"
+					#Leggings spec.
+					#Format: '<item_id>' plus optional color tokens (DyeableLeatherItem only): 'color=#RRGGBB', 'color:0xRRGGBB'. Empty disables.
+					leggings = "minecraft:leather_leggings color=#00FF00"
+					#Boots spec.
+					#Format: '<item_id>' plus optional color tokens (DyeableLeatherItem only): 'color=#RRGGBB', 'color:0xRRGGBB'. Empty disables.
+					boots = "minecraft:leather_boots color=#00FF00"
+					#Offhand item spec.
+					#Format: '<item_id>' plus optional color tokens (DyeableLeatherItem only): 'color=#RRGGBB', 'color:0xRRGGBB'. Empty disables.
+					#Examples:
+					#- minecraft:shield
+					#- minecraft:totem_of_undying
+					#- minecraft:torch
+					offhand = ""
+
+				[factions.delta.npc.loadout.weapons]
+					#Preferred vanilla/modded item ids for this faction to spawn with in MAIN HAND.
+					#Examples: 'minecraft:iron_sword', 'minecraft:bow', 'minecraft:crossbow'.
+					#If non-empty, NPCs will pick ONLY from this pool and will not be given TaCZ guns.
+					#NPCs do not require ammo for bows/crossbows (they behave like skeletons/pillagers).
+					preferredItemPool = []
+					#Preferred TaCZ gun ids for this faction (e.g. 'tacz:ak47').
+					#If non-empty, NPCs will pick from this pool (still obeys weaponRules allow/deny).
+					#If empty, NPCs fall back to a random allowed gun.
+					preferredGunPool = []
+
+			[factions.delta.npc.spawn]
+				#If true, this faction can be selected for natural NPC spawns.
+				enabled = true
+				#Relative spawn weight for this faction.
+				#All enabled faction weights are summed to determine the biome spawn weight,
+				#and natural spawn groups will pick a faction using these relative weights.
+				#Range: 0 ~ 1000
+				weight = 5
+				#Per-faction spawn weight multiplier.
+				#EffectiveWeight = round(weight * weightMultiplier).
+				#Use this as a per-faction density dial.
+				#Range: 0.0 ~ 100.0
+				weightMultiplier = 1.0
+				#Minimum group size for this faction's natural spawns.
+				#The biome spawn entry is shared across factions; actual group size is derived
+				#from enabled factions for the biome.
+				#Range: 1 ~ 32
+				minGroupSize = 2
+				#Maximum group size for this faction's natural spawns.
+				#The biome spawn entry is shared across factions; actual group size is derived
+				#from enabled factions for the biome.
+				#Range: 1 ~ 32
+				maxGroupSize = 6
+				#Dimension whitelist for this faction's natural spawns.
+				#Entries are dimension ids, e.g. 'minecraft:overworld', 'minecraft:the_nether', 'minecraft:the_end'.
+				#Default is overworld-only.
+				dimensionAllowlist = ["minecraft:overworld"]
+				#Biome TAG allowlist for this faction's natural spawns.
+				#Entries must be biome tag ids, recommended format '#namespace:path' (the leading '#' is optional).
+				#If empty, all biomes are allowed unless denied by biomeTagDenylist.
+				#Defaults include '#minecraft:is_overworld' plus a handful of common vanilla tags as examples.
+				#Examples: '#minecraft:is_forest', '#minecraft:is_jungle', '#minecraft:is_desert', '#minecraft:is_lush_caves'.
+				biomeTagAllowlist = ["#minecraft:is_overworld", "#minecraft:is_forest", "#minecraft:is_jungle", "#minecraft:is_desert", "#minecraft:is_savanna", "#minecraft:is_taiga", "#minecraft:is_badlands", "#minecraft:is_mountain", "#minecraft:is_river", "#minecraft:is_ocean", "#minecraft:is_lush_caves", "#minecraft:is_dripstone_caves"]
+				#Biome TAG denylist for this faction's natural spawns.
+				#Defaults exclude the deep dark using tags for maximum mod compatibility.
+				#Entries must be biome tag ids, recommended format '#namespace:path' (the leading '#' is optional).
+				#Example: '#minecraft:is_deep_dark'.
+				biomeTagDenylist = ["#minecraft:is_deep_dark"]
+
+			[factions.delta.npc.weaponRules]
+				#If enabled, NPC will never use guns whose TaCZ gun id is in the denylist (takes precedence over allowlist).
+				denylistEnabled = true
+				#TaCZ gun ids to block.
+				#Default blocks the RPG7 rocket launcher: 'tacz:rpg7'.
+				denylist = ["tacz:rpg7"]
+				#If enabled, NPC can only use guns whose TaCZ gun id is in the allowlist (denylist still applies).
+				allowlistEnabled = false
+				#TaCZ gun ids to allow, e.g. 'tacz:ak47'.
+				#Leave empty by default and enable allowlist only for strict servers.
+				allowlist = []
+
+			[factions.delta.npc.tacz]
+				#Gun damage multiplier for Humanoid NPCs in this faction when they hurt an entity using TaCZ.
+				#1.0 = normal damage, 0.75 = 75% damage, 0.0 = no damage.
+				#This scales the damage at hit-time via TaCZ's EntityHurtByGunEvent.Pre and does NOT modify gun items,
+				#so dropped guns will still do normal player damage.
+				#Range: 0.0 ~ 1.0
+				damageMultiplier = 1.0
+				#Maximum shooting/engagement range (blocks).
+				#Range: 0.0 ~ 256.0
+				maxRange = 96.0
+				#If true, requires line-of-sight to shoot.
+				requireLineOfSight = true
+				#How long to keep pursuing after losing line-of-sight (ticks).
+				#Range: 0 ~ 400
+				maxLostSightTicks = 40
+				#Try to move closer until within this distance (blocks).
+				#Range: 0.0 ~ 256.0
+				approachRange = 32.0
+				#Extra buffer around approachRange to reduce jittery movement (blocks).
+				#Range: 0.0 ~ 64.0
+				approachRangeHysteresis = 7.5
+				#Movement speed multiplier while engaging with a gun.
+				#Range: 0.0 ~ 4.0
+				moveSpeed = 1.1
+				#Strafe speed while engaging (0 disables strafing).
+				#Range: 0.0 ~ 2.0
+				strafeSpeed = 0.65
+				#Cooldown after melee before resuming gun behavior (ticks).
+				#Range: 0 ~ 400
+				meleeRecoveryTicks = 15
+				#Required TaCZ aiming progress [0.0-1.0] before attempting to shoot.
+				#0.0 disables this check.
+				#Range: 0.0 ~ 1.0
+				requiredAimProgress = 0.35
+				#Random aim jitter (degrees) applied when firing TaCZ guns.
+				#0 = perfectly accurate. Higher values make NPCs miss more at range.
+				#This is applied as small random yaw/pitch offsets when calling TaCZ shoot().
+				#Range: 0.0 ~ 45.0
+				shotInaccuracyDegrees = 6.0
+				#Maximum continuous firing time (ticks) before forcing a short reposition.
+				#This prevents NPCs getting stuck endlessly shooting into cover.
+				#0 disables. Applies only while stationary and actively shooting.
+				#Range: 0 ~ 1200
+				maxSustainedFireTicks = 100
+				#How long (ticks) to focus on repositioning after maxSustainedFireTicks triggers.
+				#During this window, the NPC moves to a lateral offset and does not attempt to shoot.
+				#0 disables the pause (not recommended if maxSustainedFireTicks > 0).
+				#Range: 0 ~ 400
+				repositionAfterSustainedFireTicks = 40
+				#How often (ticks) the NPC attempts a gun action (shoot/reload/bolt/etc) while engaging.
+				#1 = every tick, 2 = every other tick, etc. Matches old-mod tuning.
+				#Range: 1 ~ 200
+				shootAttemptIntervalTicks = 1
+				#Minimum delay (ticks) applied after ANY successful TaCZ shot.
+				#This is a hard cap for fire rate and helps prevent close-range rapid-fire glitches.
+				#0 disables. Applied in addition to TaCZ native cooldowns (and combined with per-gun-type extra delays).
+				#Range: 0 ~ 200
+				minPostSuccessShotDelayTicks = 0
+
+				[factions.delta.npc.tacz.delays]
+					#If true, applies extra delay ticks AFTER a successful TaCZ shot based on the gun index 'type'.
+					#This is the old-mod behavior used to slow down RPG/sniper style weapons.
+					#Disable to rely only on TaCZ's native cooldowns.
+					extraShotDelayEnabled = true
+					#Optional extra delay (ticks) added AFTER a successful shot, based on the TaCZ gun index 'type'.
+					#Format: 'type=ticks'. Defaults are old-mod proven values.
+					#Examples: 'rpg=200', 'launcher=200', 'sniper=80', 'shotgun=50'.
+					#NOTE: TaCZ uses multiple type strings (e.g. both 'rpg' and 'launcher'), so keeping both is intentional.
+					extraShotDelayTicksByGunType = ["rpg=200", "launcher=200", "sniper=80", "shotgun=50"]
+
+			[factions.delta.npc.targeting]
+				#Enable per-faction targeting rules for humanoid NPCs.
+				enabled = true
+				#If true, this faction will retaliate when attacked by members of the SAME faction.
+				#If false (default), friendly-fire does not trigger retaliation/assist behavior.
+				retaliateOnFriendlyFire = false
+				#If false, TaCZ gun damage from this faction will NOT harm Humanoid NPCs of the same faction.
+				#This only affects TaCZ gun/bullet damage (EntityHurtByGunEvent); it does not change melee/bow/explosion damage.
+				allowSameFactionGunDamage = false
+				#Allowlist of entity types this faction can target.
+				#Entries support:
+				#- special token 'player' (targets any Player)
+				#- special token 'monster' (targets any Monster)
+				#- entity type id, e.g. 'minecraft:zombie'
+				#- tag reference, e.g. '#minecraft:skeletons'
+				allowlist = ["player"]
+				#Faction ids (paths) of humanoid NPC factions this faction will attack.
+				#This is evaluated only when the target is another Humanoid NPC.
+				#Default is: all other built-in factions (so factions are hostile to each other).
+				#Example: ["bravo", "charlie"]
+				#To disable inter-faction hostility for this faction, set this list to empty.
+				enemyFactions = ["alpha", "bravo", "charlie", "echo", "foxtrot", "golf", "hotel", "india"]
+				#Denylist of entity types this faction will never target.
+				#Same formats as allowlist.
+				denylist = []
+
+			[factions.delta.npc.nameplate]
+				#If true, NPCs will be given a custom name (their faction display name).
+				#This makes the name appear when hovered (Minecraft-style).
+				#If false (default), NPCs have no hover label for immersion.
+				enabled = false
+				#If true, NPC custom names are ALWAYS visible (not just on hover).
+				#Only applies when nameplate.enabled=true.
+				#This section is unrelated to TaCZ firing cadence.
+				visible = false
+
+			[factions.delta.npc.loot]
+				#If enabled, this faction rolls and drops each configured loot entry on NPC death.
+				#Each entry drops a random amount between min and max (inclusive).
+				#Use min=0 to make an entry optional.
+				enabled = true
+
+				[factions.delta.npc.loot.entry1]
+					#Item id to drop (e.g. 'minecraft:iron_ingot'). Empty disables this entry.
+					item = "minecraft:jungle_log"
+					#Minimum amount to drop (0-64).
+					#Range: 0 ~ 64
+					min = 1
+					#Maximum amount to drop (0-64).
+					#Range: 0 ~ 64
+					max = 8
+
+				[factions.delta.npc.loot.entry2]
+					#Item id to drop (e.g. 'minecraft:iron_ingot'). Empty disables this entry.
+					item = "minecraft:emerald"
+					#Minimum amount to drop (0-64).
+					#Range: 0 ~ 64
+					min = 0
+					#Maximum amount to drop (0-64).
+					#Range: 0 ~ 64
+					max = 1
+
+				[factions.delta.npc.loot.entry3]
+					#Item id to drop (e.g. 'minecraft:iron_ingot'). Empty disables this entry.
+					item = "minecraft:redstone"
+					#Minimum amount to drop (0-64).
+					#Range: 0 ~ 64
+					min = 0
+					#Maximum amount to drop (0-64).
+					#Range: 0 ~ 64
+					max = 12
+
+	[factions.echo]
+		#Display name for this faction.
+		#Used in UI mods (e.g., Jade) and other UX surfaces; does not change the faction id.
+		displayName = "Echo"
+
+		[factions.echo.npc]
+
+			[factions.echo.npc.stats]
+				#Base max health.
+				#NOTE: Minecraft's vanilla MAX_HEALTH attribute clamps to 1024.0.
+				#Values above 1024 will be clamped in-game.
+				#Range: 1.0 ~ 1024.0
+				maxHealth = 40.0
+				#Base movement speed attribute.
+				#Range: 0.0 ~ 5.0
+				movementSpeed = 0.23
+				#Base melee attack damage.
+				#Range: 0.0 ~ 100000.0
+				attackDamage = 2.0
+				#Base armor points.
+				#Range: 0.0 ~ 100000.0
+				armor = 0.0
+				#Base follow range (also affects AI awareness).
+				#Range: 0.0 ~ 256.0
+				followRange = 32.0
+				#Base knockback resistance (0-1 typical).
+				#Range: 0.0 ~ 1.0
+				knockbackResistance = 0.0
+
+			[factions.echo.npc.loadout]
+				#Enable per-faction spawn loadouts (armor + preferred weapons).
+				enabled = true
+
+				[factions.echo.npc.loadout.armor]
+					#If true, overwrite any existing armor on spawn. If false, only fills empty slots.
+					force = false
+					#Helmet spec.
+					#Format: '<item_id>' plus optional color tokens (DyeableLeatherItem only): 'color=#RRGGBB', 'color:0xRRGGBB'. Empty disables.
+					#Examples:
+					#- minecraft:iron_helmet
+					#- minecraft:leather_helmet color=#F43040
+					helmet = "minecraft:leather_helmet color=#0000FF"
+					#Chestplate spec.
+					#Format: '<item_id>' plus optional color tokens (DyeableLeatherItem only): 'color=#RRGGBB', 'color:0xRRGGBB'. Empty disables.
+					chestplate = "minecraft:leather_chestplate color=#0000FF"
+					#Leggings spec.
+					#Format: '<item_id>' plus optional color tokens (DyeableLeatherItem only): 'color=#RRGGBB', 'color:0xRRGGBB'. Empty disables.
+					leggings = "minecraft:leather_leggings color=#0000FF"
+					#Boots spec.
+					#Format: '<item_id>' plus optional color tokens (DyeableLeatherItem only): 'color=#RRGGBB', 'color:0xRRGGBB'. Empty disables.
+					boots = "minecraft:leather_boots color=#0000FF"
+					#Offhand item spec.
+					#Format: '<item_id>' plus optional color tokens (DyeableLeatherItem only): 'color=#RRGGBB', 'color:0xRRGGBB'. Empty disables.
+					#Examples:
+					#- minecraft:shield
+					#- minecraft:totem_of_undying
+					#- minecraft:torch
+					offhand = ""
+
+				[factions.echo.npc.loadout.weapons]
+					#Preferred vanilla/modded item ids for this faction to spawn with in MAIN HAND.
+					#Examples: 'minecraft:iron_sword', 'minecraft:bow', 'minecraft:crossbow'.
+					#If non-empty, NPCs will pick ONLY from this pool and will not be given TaCZ guns.
+					#NPCs do not require ammo for bows/crossbows (they behave like skeletons/pillagers).
+					preferredItemPool = []
+					#Preferred TaCZ gun ids for this faction (e.g. 'tacz:ak47').
+					#If non-empty, NPCs will pick from this pool (still obeys weaponRules allow/deny).
+					#If empty, NPCs fall back to a random allowed gun.
+					preferredGunPool = []
+
+			[factions.echo.npc.spawn]
+				#If true, this faction can be selected for natural NPC spawns.
+				enabled = true
+				#Relative spawn weight for this faction.
+				#All enabled faction weights are summed to determine the biome spawn weight,
+				#and natural spawn groups will pick a faction using these relative weights.
+				#Range: 0 ~ 1000
+				weight = 5
+				#Per-faction spawn weight multiplier.
+				#EffectiveWeight = round(weight * weightMultiplier).
+				#Use this as a per-faction density dial.
+				#Range: 0.0 ~ 100.0
+				weightMultiplier = 1.0
+				#Minimum group size for this faction's natural spawns.
+				#The biome spawn entry is shared across factions; actual group size is derived
+				#from enabled factions for the biome.
+				#Range: 1 ~ 32
+				minGroupSize = 2
+				#Maximum group size for this faction's natural spawns.
+				#The biome spawn entry is shared across factions; actual group size is derived
+				#from enabled factions for the biome.
+				#Range: 1 ~ 32
+				maxGroupSize = 6
+				#Dimension whitelist for this faction's natural spawns.
+				#Entries are dimension ids, e.g. 'minecraft:overworld', 'minecraft:the_nether', 'minecraft:the_end'.
+				#Default is overworld-only.
+				dimensionAllowlist = ["minecraft:overworld"]
+				#Biome TAG allowlist for this faction's natural spawns.
+				#Entries must be biome tag ids, recommended format '#namespace:path' (the leading '#' is optional).
+				#If empty, all biomes are allowed unless denied by biomeTagDenylist.
+				#Defaults include '#minecraft:is_overworld' plus a handful of common vanilla tags as examples.
+				#Examples: '#minecraft:is_forest', '#minecraft:is_jungle', '#minecraft:is_desert', '#minecraft:is_lush_caves'.
+				biomeTagAllowlist = ["#minecraft:is_overworld", "#minecraft:is_forest", "#minecraft:is_jungle", "#minecraft:is_desert", "#minecraft:is_savanna", "#minecraft:is_taiga", "#minecraft:is_badlands", "#minecraft:is_mountain", "#minecraft:is_river", "#minecraft:is_ocean", "#minecraft:is_lush_caves", "#minecraft:is_dripstone_caves"]
+				#Biome TAG denylist for this faction's natural spawns.
+				#Defaults exclude the deep dark using tags for maximum mod compatibility.
+				#Entries must be biome tag ids, recommended format '#namespace:path' (the leading '#' is optional).
+				#Example: '#minecraft:is_deep_dark'.
+				biomeTagDenylist = ["#minecraft:is_deep_dark"]
+
+			[factions.echo.npc.weaponRules]
+				#If enabled, NPC will never use guns whose TaCZ gun id is in the denylist (takes precedence over allowlist).
+				denylistEnabled = true
+				#TaCZ gun ids to block.
+				#Default blocks the RPG7 rocket launcher: 'tacz:rpg7'.
+				denylist = ["tacz:rpg7"]
+				#If enabled, NPC can only use guns whose TaCZ gun id is in the allowlist (denylist still applies).
+				allowlistEnabled = false
+				#TaCZ gun ids to allow, e.g. 'tacz:ak47'.
+				#Leave empty by default and enable allowlist only for strict servers.
+				allowlist = []
+
+			[factions.echo.npc.tacz]
+				#Gun damage multiplier for Humanoid NPCs in this faction when they hurt an entity using TaCZ.
+				#1.0 = normal damage, 0.75 = 75% damage, 0.0 = no damage.
+				#This scales the damage at hit-time via TaCZ's EntityHurtByGunEvent.Pre and does NOT modify gun items,
+				#so dropped guns will still do normal player damage.
+				#Range: 0.0 ~ 1.0
+				damageMultiplier = 1.0
+				#Maximum shooting/engagement range (blocks).
+				#Range: 0.0 ~ 256.0
+				maxRange = 96.0
+				#If true, requires line-of-sight to shoot.
+				requireLineOfSight = true
+				#How long to keep pursuing after losing line-of-sight (ticks).
+				#Range: 0 ~ 400
+				maxLostSightTicks = 40
+				#Try to move closer until within this distance (blocks).
+				#Range: 0.0 ~ 256.0
+				approachRange = 32.0
+				#Extra buffer around approachRange to reduce jittery movement (blocks).
+				#Range: 0.0 ~ 64.0
+				approachRangeHysteresis = 7.5
+				#Movement speed multiplier while engaging with a gun.
+				#Range: 0.0 ~ 4.0
+				moveSpeed = 1.1
+				#Strafe speed while engaging (0 disables strafing).
+				#Range: 0.0 ~ 2.0
+				strafeSpeed = 0.65
+				#Cooldown after melee before resuming gun behavior (ticks).
+				#Range: 0 ~ 400
+				meleeRecoveryTicks = 15
+				#Required TaCZ aiming progress [0.0-1.0] before attempting to shoot.
+				#0.0 disables this check.
+				#Range: 0.0 ~ 1.0
+				requiredAimProgress = 0.35
+				#Random aim jitter (degrees) applied when firing TaCZ guns.
+				#0 = perfectly accurate. Higher values make NPCs miss more at range.
+				#This is applied as small random yaw/pitch offsets when calling TaCZ shoot().
+				#Range: 0.0 ~ 45.0
+				shotInaccuracyDegrees = 6.0
+				#Maximum continuous firing time (ticks) before forcing a short reposition.
+				#This prevents NPCs getting stuck endlessly shooting into cover.
+				#0 disables. Applies only while stationary and actively shooting.
+				#Range: 0 ~ 1200
+				maxSustainedFireTicks = 100
+				#How long (ticks) to focus on repositioning after maxSustainedFireTicks triggers.
+				#During this window, the NPC moves to a lateral offset and does not attempt to shoot.
+				#0 disables the pause (not recommended if maxSustainedFireTicks > 0).
+				#Range: 0 ~ 400
+				repositionAfterSustainedFireTicks = 40
+				#How often (ticks) the NPC attempts a gun action (shoot/reload/bolt/etc) while engaging.
+				#1 = every tick, 2 = every other tick, etc. Matches old-mod tuning.
+				#Range: 1 ~ 200
+				shootAttemptIntervalTicks = 1
+				#Minimum delay (ticks) applied after ANY successful TaCZ shot.
+				#This is a hard cap for fire rate and helps prevent close-range rapid-fire glitches.
+				#0 disables. Applied in addition to TaCZ native cooldowns (and combined with per-gun-type extra delays).
+				#Range: 0 ~ 200
+				minPostSuccessShotDelayTicks = 0
+
+				[factions.echo.npc.tacz.delays]
+					#If true, applies extra delay ticks AFTER a successful TaCZ shot based on the gun index 'type'.
+					#This is the old-mod behavior used to slow down RPG/sniper style weapons.
+					#Disable to rely only on TaCZ's native cooldowns.
+					extraShotDelayEnabled = true
+					#Optional extra delay (ticks) added AFTER a successful shot, based on the TaCZ gun index 'type'.
+					#Format: 'type=ticks'. Defaults are old-mod proven values.
+					#Examples: 'rpg=200', 'launcher=200', 'sniper=80', 'shotgun=50'.
+					#NOTE: TaCZ uses multiple type strings (e.g. both 'rpg' and 'launcher'), so keeping both is intentional.
+					extraShotDelayTicksByGunType = ["rpg=200", "launcher=200", "sniper=80", "shotgun=50"]
+
+			[factions.echo.npc.targeting]
+				#Enable per-faction targeting rules for humanoid NPCs.
+				enabled = true
+				#If true, this faction will retaliate when attacked by members of the SAME faction.
+				#If false (default), friendly-fire does not trigger retaliation/assist behavior.
+				retaliateOnFriendlyFire = false
+				#If false, TaCZ gun damage from this faction will NOT harm Humanoid NPCs of the same faction.
+				#This only affects TaCZ gun/bullet damage (EntityHurtByGunEvent); it does not change melee/bow/explosion damage.
+				allowSameFactionGunDamage = false
+				#Allowlist of entity types this faction can target.
+				#Entries support:
+				#- special token 'player' (targets any Player)
+				#- special token 'monster' (targets any Monster)
+				#- entity type id, e.g. 'minecraft:zombie'
+				#- tag reference, e.g. '#minecraft:skeletons'
+				allowlist = ["player"]
+				#Faction ids (paths) of humanoid NPC factions this faction will attack.
+				#This is evaluated only when the target is another Humanoid NPC.
+				#Default is: all other built-in factions (so factions are hostile to each other).
+				#Example: ["bravo", "charlie"]
+				#To disable inter-faction hostility for this faction, set this list to empty.
+				enemyFactions = ["alpha", "bravo", "charlie", "delta", "foxtrot", "golf", "hotel", "india"]
+				#Denylist of entity types this faction will never target.
+				#Same formats as allowlist.
+				denylist = []
+
+			[factions.echo.npc.nameplate]
+				#If true, NPCs will be given a custom name (their faction display name).
+				#This makes the name appear when hovered (Minecraft-style).
+				#If false (default), NPCs have no hover label for immersion.
+				enabled = false
+				#If true, NPC custom names are ALWAYS visible (not just on hover).
+				#Only applies when nameplate.enabled=true.
+				#This section is unrelated to TaCZ firing cadence.
+				visible = false
+
+			[factions.echo.npc.loot]
+				#If enabled, this faction rolls and drops each configured loot entry on NPC death.
+				#Each entry drops a random amount between min and max (inclusive).
+				#Use min=0 to make an entry optional.
+				enabled = true
+
+				[factions.echo.npc.loot.entry1]
+					#Item id to drop (e.g. 'minecraft:iron_ingot'). Empty disables this entry.
+					item = "minecraft:acacia_log"
+					#Minimum amount to drop (0-64).
+					#Range: 0 ~ 64
+					min = 1
+					#Maximum amount to drop (0-64).
+					#Range: 0 ~ 64
+					max = 8
+
+				[factions.echo.npc.loot.entry2]
+					#Item id to drop (e.g. 'minecraft:iron_ingot'). Empty disables this entry.
+					item = "minecraft:coal"
+					#Minimum amount to drop (0-64).
+					#Range: 0 ~ 64
+					min = 1
+					#Maximum amount to drop (0-64).
+					#Range: 0 ~ 64
+					max = 8
+
+				[factions.echo.npc.loot.entry3]
+					#Item id to drop (e.g. 'minecraft:iron_ingot'). Empty disables this entry.
+					item = "minecraft:flint"
+					#Minimum amount to drop (0-64).
+					#Range: 0 ~ 64
+					min = 0
+					#Maximum amount to drop (0-64).
+					#Range: 0 ~ 64
+					max = 6
+
+	[factions.foxtrot]
+		#Display name for this faction.
+		#Used in UI mods (e.g., Jade) and other UX surfaces; does not change the faction id.
+		displayName = "Foxtrot"
+
+		[factions.foxtrot.npc]
+
+			[factions.foxtrot.npc.stats]
+				#Base max health.
+				#NOTE: Minecraft's vanilla MAX_HEALTH attribute clamps to 1024.0.
+				#Values above 1024 will be clamped in-game.
+				#Range: 1.0 ~ 1024.0
+				maxHealth = 40.0
+				#Base movement speed attribute.
+				#Range: 0.0 ~ 5.0
+				movementSpeed = 0.23
+				#Base melee attack damage.
+				#Range: 0.0 ~ 100000.0
+				attackDamage = 2.0
+				#Base armor points.
+				#Range: 0.0 ~ 100000.0
+				armor = 0.0
+				#Base follow range (also affects AI awareness).
+				#Range: 0.0 ~ 256.0
+				followRange = 32.0
+				#Base knockback resistance (0-1 typical).
+				#Range: 0.0 ~ 1.0
+				knockbackResistance = 0.0
+
+			[factions.foxtrot.npc.loadout]
+				#Enable per-faction spawn loadouts (armor + preferred weapons).
+				enabled = true
+
+				[factions.foxtrot.npc.loadout.armor]
+					#If true, overwrite any existing armor on spawn. If false, only fills empty slots.
+					force = false
+					#Helmet spec.
+					#Format: '<item_id>' plus optional color tokens (DyeableLeatherItem only): 'color=#RRGGBB', 'color:0xRRGGBB'. Empty disables.
+					#Examples:
+					#- minecraft:iron_helmet
+					#- minecraft:leather_helmet color=#F43040
+					helmet = "minecraft:leather_helmet color=#4B0082"
+					#Chestplate spec.
+					#Format: '<item_id>' plus optional color tokens (DyeableLeatherItem only): 'color=#RRGGBB', 'color:0xRRGGBB'. Empty disables.
+					chestplate = "minecraft:leather_chestplate color=#4B0082"
+					#Leggings spec.
+					#Format: '<item_id>' plus optional color tokens (DyeableLeatherItem only): 'color=#RRGGBB', 'color:0xRRGGBB'. Empty disables.
+					leggings = "minecraft:leather_leggings color=#4B0082"
+					#Boots spec.
+					#Format: '<item_id>' plus optional color tokens (DyeableLeatherItem only): 'color=#RRGGBB', 'color:0xRRGGBB'. Empty disables.
+					boots = "minecraft:leather_boots color=#4B0082"
+					#Offhand item spec.
+					#Format: '<item_id>' plus optional color tokens (DyeableLeatherItem only): 'color=#RRGGBB', 'color:0xRRGGBB'. Empty disables.
+					#Examples:
+					#- minecraft:shield
+					#- minecraft:totem_of_undying
+					#- minecraft:torch
+					offhand = ""
+
+				[factions.foxtrot.npc.loadout.weapons]
+					#Preferred vanilla/modded item ids for this faction to spawn with in MAIN HAND.
+					#Examples: 'minecraft:iron_sword', 'minecraft:bow', 'minecraft:crossbow'.
+					#If non-empty, NPCs will pick ONLY from this pool and will not be given TaCZ guns.
+					#NPCs do not require ammo for bows/crossbows (they behave like skeletons/pillagers).
+					preferredItemPool = []
+					#Preferred TaCZ gun ids for this faction (e.g. 'tacz:ak47').
+					#If non-empty, NPCs will pick from this pool (still obeys weaponRules allow/deny).
+					#If empty, NPCs fall back to a random allowed gun.
+					preferredGunPool = []
+
+			[factions.foxtrot.npc.spawn]
+				#If true, this faction can be selected for natural NPC spawns.
+				enabled = true
+				#Relative spawn weight for this faction.
+				#All enabled faction weights are summed to determine the biome spawn weight,
+				#and natural spawn groups will pick a faction using these relative weights.
+				#Range: 0 ~ 1000
+				weight = 5
+				#Per-faction spawn weight multiplier.
+				#EffectiveWeight = round(weight * weightMultiplier).
+				#Use this as a per-faction density dial.
+				#Range: 0.0 ~ 100.0
+				weightMultiplier = 1.0
+				#Minimum group size for this faction's natural spawns.
+				#The biome spawn entry is shared across factions; actual group size is derived
+				#from enabled factions for the biome.
+				#Range: 1 ~ 32
+				minGroupSize = 2
+				#Maximum group size for this faction's natural spawns.
+				#The biome spawn entry is shared across factions; actual group size is derived
+				#from enabled factions for the biome.
+				#Range: 1 ~ 32
+				maxGroupSize = 6
+				#Dimension whitelist for this faction's natural spawns.
+				#Entries are dimension ids, e.g. 'minecraft:overworld', 'minecraft:the_nether', 'minecraft:the_end'.
+				#Default is overworld-only.
+				dimensionAllowlist = ["minecraft:overworld"]
+				#Biome TAG allowlist for this faction's natural spawns.
+				#Entries must be biome tag ids, recommended format '#namespace:path' (the leading '#' is optional).
+				#If empty, all biomes are allowed unless denied by biomeTagDenylist.
+				#Defaults include '#minecraft:is_overworld' plus a handful of common vanilla tags as examples.
+				#Examples: '#minecraft:is_forest', '#minecraft:is_jungle', '#minecraft:is_desert', '#minecraft:is_lush_caves'.
+				biomeTagAllowlist = ["#minecraft:is_overworld", "#minecraft:is_forest", "#minecraft:is_jungle", "#minecraft:is_desert", "#minecraft:is_savanna", "#minecraft:is_taiga", "#minecraft:is_badlands", "#minecraft:is_mountain", "#minecraft:is_river", "#minecraft:is_ocean", "#minecraft:is_lush_caves", "#minecraft:is_dripstone_caves"]
+				#Biome TAG denylist for this faction's natural spawns.
+				#Defaults exclude the deep dark using tags for maximum mod compatibility.
+				#Entries must be biome tag ids, recommended format '#namespace:path' (the leading '#' is optional).
+				#Example: '#minecraft:is_deep_dark'.
+				biomeTagDenylist = ["#minecraft:is_deep_dark"]
+
+			[factions.foxtrot.npc.weaponRules]
+				#If enabled, NPC will never use guns whose TaCZ gun id is in the denylist (takes precedence over allowlist).
+				denylistEnabled = true
+				#TaCZ gun ids to block.
+				#Default blocks the RPG7 rocket launcher: 'tacz:rpg7'.
+				denylist = ["tacz:rpg7"]
+				#If enabled, NPC can only use guns whose TaCZ gun id is in the allowlist (denylist still applies).
+				allowlistEnabled = false
+				#TaCZ gun ids to allow, e.g. 'tacz:ak47'.
+				#Leave empty by default and enable allowlist only for strict servers.
+				allowlist = []
+
+			[factions.foxtrot.npc.tacz]
+				#Gun damage multiplier for Humanoid NPCs in this faction when they hurt an entity using TaCZ.
+				#1.0 = normal damage, 0.75 = 75% damage, 0.0 = no damage.
+				#This scales the damage at hit-time via TaCZ's EntityHurtByGunEvent.Pre and does NOT modify gun items,
+				#so dropped guns will still do normal player damage.
+				#Range: 0.0 ~ 1.0
+				damageMultiplier = 1.0
+				#Maximum shooting/engagement range (blocks).
+				#Range: 0.0 ~ 256.0
+				maxRange = 96.0
+				#If true, requires line-of-sight to shoot.
+				requireLineOfSight = true
+				#How long to keep pursuing after losing line-of-sight (ticks).
+				#Range: 0 ~ 400
+				maxLostSightTicks = 40
+				#Try to move closer until within this distance (blocks).
+				#Range: 0.0 ~ 256.0
+				approachRange = 32.0
+				#Extra buffer around approachRange to reduce jittery movement (blocks).
+				#Range: 0.0 ~ 64.0
+				approachRangeHysteresis = 7.5
+				#Movement speed multiplier while engaging with a gun.
+				#Range: 0.0 ~ 4.0
+				moveSpeed = 1.1
+				#Strafe speed while engaging (0 disables strafing).
+				#Range: 0.0 ~ 2.0
+				strafeSpeed = 0.65
+				#Cooldown after melee before resuming gun behavior (ticks).
+				#Range: 0 ~ 400
+				meleeRecoveryTicks = 15
+				#Required TaCZ aiming progress [0.0-1.0] before attempting to shoot.
+				#0.0 disables this check.
+				#Range: 0.0 ~ 1.0
+				requiredAimProgress = 0.35
+				#Random aim jitter (degrees) applied when firing TaCZ guns.
+				#0 = perfectly accurate. Higher values make NPCs miss more at range.
+				#This is applied as small random yaw/pitch offsets when calling TaCZ shoot().
+				#Range: 0.0 ~ 45.0
+				shotInaccuracyDegrees = 6.0
+				#Maximum continuous firing time (ticks) before forcing a short reposition.
+				#This prevents NPCs getting stuck endlessly shooting into cover.
+				#0 disables. Applies only while stationary and actively shooting.
+				#Range: 0 ~ 1200
+				maxSustainedFireTicks = 100
+				#How long (ticks) to focus on repositioning after maxSustainedFireTicks triggers.
+				#During this window, the NPC moves to a lateral offset and does not attempt to shoot.
+				#0 disables the pause (not recommended if maxSustainedFireTicks > 0).
+				#Range: 0 ~ 400
+				repositionAfterSustainedFireTicks = 40
+				#How often (ticks) the NPC attempts a gun action (shoot/reload/bolt/etc) while engaging.
+				#1 = every tick, 2 = every other tick, etc. Matches old-mod tuning.
+				#Range: 1 ~ 200
+				shootAttemptIntervalTicks = 1
+				#Minimum delay (ticks) applied after ANY successful TaCZ shot.
+				#This is a hard cap for fire rate and helps prevent close-range rapid-fire glitches.
+				#0 disables. Applied in addition to TaCZ native cooldowns (and combined with per-gun-type extra delays).
+				#Range: 0 ~ 200
+				minPostSuccessShotDelayTicks = 0
+
+				[factions.foxtrot.npc.tacz.delays]
+					#If true, applies extra delay ticks AFTER a successful TaCZ shot based on the gun index 'type'.
+					#This is the old-mod behavior used to slow down RPG/sniper style weapons.
+					#Disable to rely only on TaCZ's native cooldowns.
+					extraShotDelayEnabled = true
+					#Optional extra delay (ticks) added AFTER a successful shot, based on the TaCZ gun index 'type'.
+					#Format: 'type=ticks'. Defaults are old-mod proven values.
+					#Examples: 'rpg=200', 'launcher=200', 'sniper=80', 'shotgun=50'.
+					#NOTE: TaCZ uses multiple type strings (e.g. both 'rpg' and 'launcher'), so keeping both is intentional.
+					extraShotDelayTicksByGunType = ["rpg=200", "launcher=200", "sniper=80", "shotgun=50"]
+
+			[factions.foxtrot.npc.targeting]
+				#Enable per-faction targeting rules for humanoid NPCs.
+				enabled = true
+				#If true, this faction will retaliate when attacked by members of the SAME faction.
+				#If false (default), friendly-fire does not trigger retaliation/assist behavior.
+				retaliateOnFriendlyFire = false
+				#If false, TaCZ gun damage from this faction will NOT harm Humanoid NPCs of the same faction.
+				#This only affects TaCZ gun/bullet damage (EntityHurtByGunEvent); it does not change melee/bow/explosion damage.
+				allowSameFactionGunDamage = false
+				#Allowlist of entity types this faction can target.
+				#Entries support:
+				#- special token 'player' (targets any Player)
+				#- special token 'monster' (targets any Monster)
+				#- entity type id, e.g. 'minecraft:zombie'
+				#- tag reference, e.g. '#minecraft:skeletons'
+				allowlist = ["player"]
+				#Faction ids (paths) of humanoid NPC factions this faction will attack.
+				#This is evaluated only when the target is another Humanoid NPC.
+				#Default is: all other built-in factions (so factions are hostile to each other).
+				#Example: ["bravo", "charlie"]
+				#To disable inter-faction hostility for this faction, set this list to empty.
+				enemyFactions = ["alpha", "bravo", "charlie", "delta", "echo", "golf", "hotel", "india"]
+				#Denylist of entity types this faction will never target.
+				#Same formats as allowlist.
+				denylist = []
+
+			[factions.foxtrot.npc.nameplate]
+				#If true, NPCs will be given a custom name (their faction display name).
+				#This makes the name appear when hovered (Minecraft-style).
+				#If false (default), NPCs have no hover label for immersion.
+				enabled = false
+				#If true, NPC custom names are ALWAYS visible (not just on hover).
+				#Only applies when nameplate.enabled=true.
+				#This section is unrelated to TaCZ firing cadence.
+				visible = false
+
+			[factions.foxtrot.npc.loot]
+				#If enabled, this faction rolls and drops each configured loot entry on NPC death.
+				#Each entry drops a random amount between min and max (inclusive).
+				#Use min=0 to make an entry optional.
+				enabled = true
+
+				[factions.foxtrot.npc.loot.entry1]
+					#Item id to drop (e.g. 'minecraft:iron_ingot'). Empty disables this entry.
+					item = "minecraft:dark_oak_log"
+					#Minimum amount to drop (0-64).
+					#Range: 0 ~ 64
+					min = 1
+					#Maximum amount to drop (0-64).
+					#Range: 0 ~ 64
+					max = 8
+
+				[factions.foxtrot.npc.loot.entry2]
+					#Item id to drop (e.g. 'minecraft:iron_ingot'). Empty disables this entry.
+					item = "minecraft:iron_ingot"
+					#Minimum amount to drop (0-64).
+					#Range: 0 ~ 64
+					min = 0
+					#Maximum amount to drop (0-64).
+					#Range: 0 ~ 64
+					max = 6
+
+				[factions.foxtrot.npc.loot.entry3]
+					#Item id to drop (e.g. 'minecraft:iron_ingot'). Empty disables this entry.
+					item = "minecraft:emerald"
+					#Minimum amount to drop (0-64).
+					#Range: 0 ~ 64
+					min = 0
+					#Maximum amount to drop (0-64).
+					#Range: 0 ~ 64
+					max = 1
+
+	[factions.golf]
+		#Display name for this faction.
+		#Used in UI mods (e.g., Jade) and other UX surfaces; does not change the faction id.
+		displayName = "Golf"
+
+		[factions.golf.npc]
+
+			[factions.golf.npc.stats]
+				#Base max health.
+				#NOTE: Minecraft's vanilla MAX_HEALTH attribute clamps to 1024.0.
+				#Values above 1024 will be clamped in-game.
+				#Range: 1.0 ~ 1024.0
+				maxHealth = 40.0
+				#Base movement speed attribute.
+				#Range: 0.0 ~ 5.0
+				movementSpeed = 0.23
+				#Base melee attack damage.
+				#Range: 0.0 ~ 100000.0
+				attackDamage = 2.0
+				#Base armor points.
+				#Range: 0.0 ~ 100000.0
+				armor = 0.0
+				#Base follow range (also affects AI awareness).
+				#Range: 0.0 ~ 256.0
+				followRange = 32.0
+				#Base knockback resistance (0-1 typical).
+				#Range: 0.0 ~ 1.0
+				knockbackResistance = 0.0
+
+			[factions.golf.npc.loadout]
+				#Enable per-faction spawn loadouts (armor + preferred weapons).
+				enabled = true
+
+				[factions.golf.npc.loadout.armor]
+					#If true, overwrite any existing armor on spawn. If false, only fills empty slots.
+					force = false
+					#Helmet spec.
+					#Format: '<item_id>' plus optional color tokens (DyeableLeatherItem only): 'color=#RRGGBB', 'color:0xRRGGBB'. Empty disables.
+					#Examples:
+					#- minecraft:iron_helmet
+					#- minecraft:leather_helmet color=#F43040
+					helmet = "minecraft:leather_helmet color=#8F00FF"
+					#Chestplate spec.
+					#Format: '<item_id>' plus optional color tokens (DyeableLeatherItem only): 'color=#RRGGBB', 'color:0xRRGGBB'. Empty disables.
+					chestplate = "minecraft:leather_chestplate color=#8F00FF"
+					#Leggings spec.
+					#Format: '<item_id>' plus optional color tokens (DyeableLeatherItem only): 'color=#RRGGBB', 'color:0xRRGGBB'. Empty disables.
+					leggings = "minecraft:leather_leggings color=#8F00FF"
+					#Boots spec.
+					#Format: '<item_id>' plus optional color tokens (DyeableLeatherItem only): 'color=#RRGGBB', 'color:0xRRGGBB'. Empty disables.
+					boots = "minecraft:leather_boots color=#8F00FF"
+					#Offhand item spec.
+					#Format: '<item_id>' plus optional color tokens (DyeableLeatherItem only): 'color=#RRGGBB', 'color:0xRRGGBB'. Empty disables.
+					#Examples:
+					#- minecraft:shield
+					#- minecraft:totem_of_undying
+					#- minecraft:torch
+					offhand = ""
+
+				[factions.golf.npc.loadout.weapons]
+					#Preferred vanilla/modded item ids for this faction to spawn with in MAIN HAND.
+					#Examples: 'minecraft:iron_sword', 'minecraft:bow', 'minecraft:crossbow'.
+					#If non-empty, NPCs will pick ONLY from this pool and will not be given TaCZ guns.
+					#NPCs do not require ammo for bows/crossbows (they behave like skeletons/pillagers).
+					preferredItemPool = []
+					#Preferred TaCZ gun ids for this faction (e.g. 'tacz:ak47').
+					#If non-empty, NPCs will pick from this pool (still obeys weaponRules allow/deny).
+					#If empty, NPCs fall back to a random allowed gun.
+					preferredGunPool = []
+
+			[factions.golf.npc.spawn]
+				#If true, this faction can be selected for natural NPC spawns.
+				enabled = true
+				#Relative spawn weight for this faction.
+				#All enabled faction weights are summed to determine the biome spawn weight,
+				#and natural spawn groups will pick a faction using these relative weights.
+				#Range: 0 ~ 1000
+				weight = 5
+				#Per-faction spawn weight multiplier.
+				#EffectiveWeight = round(weight * weightMultiplier).
+				#Use this as a per-faction density dial.
+				#Range: 0.0 ~ 100.0
+				weightMultiplier = 1.0
+				#Minimum group size for this faction's natural spawns.
+				#The biome spawn entry is shared across factions; actual group size is derived
+				#from enabled factions for the biome.
+				#Range: 1 ~ 32
+				minGroupSize = 2
+				#Maximum group size for this faction's natural spawns.
+				#The biome spawn entry is shared across factions; actual group size is derived
+				#from enabled factions for the biome.
+				#Range: 1 ~ 32
+				maxGroupSize = 6
+				#Dimension whitelist for this faction's natural spawns.
+				#Entries are dimension ids, e.g. 'minecraft:overworld', 'minecraft:the_nether', 'minecraft:the_end'.
+				#Default is overworld-only.
+				dimensionAllowlist = ["minecraft:overworld"]
+				#Biome TAG allowlist for this faction's natural spawns.
+				#Entries must be biome tag ids, recommended format '#namespace:path' (the leading '#' is optional).
+				#If empty, all biomes are allowed unless denied by biomeTagDenylist.
+				#Defaults include '#minecraft:is_overworld' plus a handful of common vanilla tags as examples.
+				#Examples: '#minecraft:is_forest', '#minecraft:is_jungle', '#minecraft:is_desert', '#minecraft:is_lush_caves'.
+				biomeTagAllowlist = ["#minecraft:is_overworld", "#minecraft:is_forest", "#minecraft:is_jungle", "#minecraft:is_desert", "#minecraft:is_savanna", "#minecraft:is_taiga", "#minecraft:is_badlands", "#minecraft:is_mountain", "#minecraft:is_river", "#minecraft:is_ocean", "#minecraft:is_lush_caves", "#minecraft:is_dripstone_caves"]
+				#Biome TAG denylist for this faction's natural spawns.
+				#Defaults exclude the deep dark using tags for maximum mod compatibility.
+				#Entries must be biome tag ids, recommended format '#namespace:path' (the leading '#' is optional).
+				#Example: '#minecraft:is_deep_dark'.
+				biomeTagDenylist = ["#minecraft:is_deep_dark"]
+
+			[factions.golf.npc.weaponRules]
+				#If enabled, NPC will never use guns whose TaCZ gun id is in the denylist (takes precedence over allowlist).
+				denylistEnabled = true
+				#TaCZ gun ids to block.
+				#Default blocks the RPG7 rocket launcher: 'tacz:rpg7'.
+				denylist = ["tacz:rpg7"]
+				#If enabled, NPC can only use guns whose TaCZ gun id is in the allowlist (denylist still applies).
+				allowlistEnabled = false
+				#TaCZ gun ids to allow, e.g. 'tacz:ak47'.
+				#Leave empty by default and enable allowlist only for strict servers.
+				allowlist = []
+
+			[factions.golf.npc.tacz]
+				#Gun damage multiplier for Humanoid NPCs in this faction when they hurt an entity using TaCZ.
+				#1.0 = normal damage, 0.75 = 75% damage, 0.0 = no damage.
+				#This scales the damage at hit-time via TaCZ's EntityHurtByGunEvent.Pre and does NOT modify gun items,
+				#so dropped guns will still do normal player damage.
+				#Range: 0.0 ~ 1.0
+				damageMultiplier = 1.0
+				#Maximum shooting/engagement range (blocks).
+				#Range: 0.0 ~ 256.0
+				maxRange = 96.0
+				#If true, requires line-of-sight to shoot.
+				requireLineOfSight = true
+				#How long to keep pursuing after losing line-of-sight (ticks).
+				#Range: 0 ~ 400
+				maxLostSightTicks = 40
+				#Try to move closer until within this distance (blocks).
+				#Range: 0.0 ~ 256.0
+				approachRange = 32.0
+				#Extra buffer around approachRange to reduce jittery movement (blocks).
+				#Range: 0.0 ~ 64.0
+				approachRangeHysteresis = 7.5
+				#Movement speed multiplier while engaging with a gun.
+				#Range: 0.0 ~ 4.0
+				moveSpeed = 1.1
+				#Strafe speed while engaging (0 disables strafing).
+				#Range: 0.0 ~ 2.0
+				strafeSpeed = 0.65
+				#Cooldown after melee before resuming gun behavior (ticks).
+				#Range: 0 ~ 400
+				meleeRecoveryTicks = 15
+				#Required TaCZ aiming progress [0.0-1.0] before attempting to shoot.
+				#0.0 disables this check.
+				#Range: 0.0 ~ 1.0
+				requiredAimProgress = 0.35
+				#Random aim jitter (degrees) applied when firing TaCZ guns.
+				#0 = perfectly accurate. Higher values make NPCs miss more at range.
+				#This is applied as small random yaw/pitch offsets when calling TaCZ shoot().
+				#Range: 0.0 ~ 45.0
+				shotInaccuracyDegrees = 6.0
+				#Maximum continuous firing time (ticks) before forcing a short reposition.
+				#This prevents NPCs getting stuck endlessly shooting into cover.
+				#0 disables. Applies only while stationary and actively shooting.
+				#Range: 0 ~ 1200
+				maxSustainedFireTicks = 100
+				#How long (ticks) to focus on repositioning after maxSustainedFireTicks triggers.
+				#During this window, the NPC moves to a lateral offset and does not attempt to shoot.
+				#0 disables the pause (not recommended if maxSustainedFireTicks > 0).
+				#Range: 0 ~ 400
+				repositionAfterSustainedFireTicks = 40
+				#How often (ticks) the NPC attempts a gun action (shoot/reload/bolt/etc) while engaging.
+				#1 = every tick, 2 = every other tick, etc. Matches old-mod tuning.
+				#Range: 1 ~ 200
+				shootAttemptIntervalTicks = 1
+				#Minimum delay (ticks) applied after ANY successful TaCZ shot.
+				#This is a hard cap for fire rate and helps prevent close-range rapid-fire glitches.
+				#0 disables. Applied in addition to TaCZ native cooldowns (and combined with per-gun-type extra delays).
+				#Range: 0 ~ 200
+				minPostSuccessShotDelayTicks = 0
+
+				[factions.golf.npc.tacz.delays]
+					#If true, applies extra delay ticks AFTER a successful TaCZ shot based on the gun index 'type'.
+					#This is the old-mod behavior used to slow down RPG/sniper style weapons.
+					#Disable to rely only on TaCZ's native cooldowns.
+					extraShotDelayEnabled = true
+					#Optional extra delay (ticks) added AFTER a successful shot, based on the TaCZ gun index 'type'.
+					#Format: 'type=ticks'. Defaults are old-mod proven values.
+					#Examples: 'rpg=200', 'launcher=200', 'sniper=80', 'shotgun=50'.
+					#NOTE: TaCZ uses multiple type strings (e.g. both 'rpg' and 'launcher'), so keeping both is intentional.
+					extraShotDelayTicksByGunType = ["rpg=200", "launcher=200", "sniper=80", "shotgun=50"]
+
+			[factions.golf.npc.targeting]
+				#Enable per-faction targeting rules for humanoid NPCs.
+				enabled = true
+				#If true, this faction will retaliate when attacked by members of the SAME faction.
+				#If false (default), friendly-fire does not trigger retaliation/assist behavior.
+				retaliateOnFriendlyFire = false
+				#If false, TaCZ gun damage from this faction will NOT harm Humanoid NPCs of the same faction.
+				#This only affects TaCZ gun/bullet damage (EntityHurtByGunEvent); it does not change melee/bow/explosion damage.
+				allowSameFactionGunDamage = false
+				#Allowlist of entity types this faction can target.
+				#Entries support:
+				#- special token 'player' (targets any Player)
+				#- special token 'monster' (targets any Monster)
+				#- entity type id, e.g. 'minecraft:zombie'
+				#- tag reference, e.g. '#minecraft:skeletons'
+				allowlist = ["player"]
+				#Faction ids (paths) of humanoid NPC factions this faction will attack.
+				#This is evaluated only when the target is another Humanoid NPC.
+				#Default is: all other built-in factions (so factions are hostile to each other).
+				#Example: ["bravo", "charlie"]
+				#To disable inter-faction hostility for this faction, set this list to empty.
+				enemyFactions = ["alpha", "bravo", "charlie", "delta", "echo", "foxtrot", "hotel", "india"]
+				#Denylist of entity types this faction will never target.
+				#Same formats as allowlist.
+				denylist = []
+
+			[factions.golf.npc.nameplate]
+				#If true, NPCs will be given a custom name (their faction display name).
+				#This makes the name appear when hovered (Minecraft-style).
+				#If false (default), NPCs have no hover label for immersion.
+				enabled = false
+				#If true, NPC custom names are ALWAYS visible (not just on hover).
+				#Only applies when nameplate.enabled=true.
+				#This section is unrelated to TaCZ firing cadence.
+				visible = false
+
+			[factions.golf.npc.loot]
+				#If enabled, this faction rolls and drops each configured loot entry on NPC death.
+				#Each entry drops a random amount between min and max (inclusive).
+				#Use min=0 to make an entry optional.
+				enabled = true
+
+				[factions.golf.npc.loot.entry1]
+					#Item id to drop (e.g. 'minecraft:iron_ingot'). Empty disables this entry.
+					item = "minecraft:mangrove_log"
+					#Minimum amount to drop (0-64).
+					#Range: 0 ~ 64
+					min = 1
+					#Maximum amount to drop (0-64).
+					#Range: 0 ~ 64
+					max = 8
+
+				[factions.golf.npc.loot.entry2]
+					#Item id to drop (e.g. 'minecraft:iron_ingot'). Empty disables this entry.
+					item = "minecraft:redstone"
+					#Minimum amount to drop (0-64).
+					#Range: 0 ~ 64
+					min = 0
+					#Maximum amount to drop (0-64).
+					#Range: 0 ~ 64
+					max = 8
+
+				[factions.golf.npc.loot.entry3]
+					#Item id to drop (e.g. 'minecraft:iron_ingot'). Empty disables this entry.
+					item = "minecraft:diamond"
+					#Minimum amount to drop (0-64).
+					#Range: 0 ~ 64
+					min = 0
+					#Maximum amount to drop (0-64).
+					#Range: 0 ~ 64
+					max = 1
+
+	[factions.hotel]
+		#Display name for this faction.
+		#Used in UI mods (e.g., Jade) and other UX surfaces; does not change the faction id.
+		displayName = "Hotel"
+
+		[factions.hotel.npc]
+
+			[factions.hotel.npc.stats]
+				#Base max health.
+				#NOTE: Minecraft's vanilla MAX_HEALTH attribute clamps to 1024.0.
+				#Values above 1024 will be clamped in-game.
+				#Range: 1.0 ~ 1024.0
+				maxHealth = 40.0
+				#Base movement speed attribute.
+				#Range: 0.0 ~ 5.0
+				movementSpeed = 0.23
+				#Base melee attack damage.
+				#Range: 0.0 ~ 100000.0
+				attackDamage = 2.0
+				#Base armor points.
+				#Range: 0.0 ~ 100000.0
+				armor = 0.0
+				#Base follow range (also affects AI awareness).
+				#Range: 0.0 ~ 256.0
+				followRange = 32.0
+				#Base knockback resistance (0-1 typical).
+				#Range: 0.0 ~ 1.0
+				knockbackResistance = 0.0
+
+			[factions.hotel.npc.loadout]
+				#Enable per-faction spawn loadouts (armor + preferred weapons).
+				enabled = true
+
+				[factions.hotel.npc.loadout.armor]
+					#If true, overwrite any existing armor on spawn. If false, only fills empty slots.
+					force = false
+					#Helmet spec.
+					#Format: '<item_id>' plus optional color tokens (DyeableLeatherItem only): 'color=#RRGGBB', 'color:0xRRGGBB'. Empty disables.
+					#Examples:
+					#- minecraft:iron_helmet
+					#- minecraft:leather_helmet color=#F43040
+					helmet = "minecraft:leather_helmet color=#FFFFFF"
+					#Chestplate spec.
+					#Format: '<item_id>' plus optional color tokens (DyeableLeatherItem only): 'color=#RRGGBB', 'color:0xRRGGBB'. Empty disables.
+					chestplate = "minecraft:leather_chestplate color=#FFFFFF"
+					#Leggings spec.
+					#Format: '<item_id>' plus optional color tokens (DyeableLeatherItem only): 'color=#RRGGBB', 'color:0xRRGGBB'. Empty disables.
+					leggings = "minecraft:leather_leggings color=#FFFFFF"
+					#Boots spec.
+					#Format: '<item_id>' plus optional color tokens (DyeableLeatherItem only): 'color=#RRGGBB', 'color:0xRRGGBB'. Empty disables.
+					boots = "minecraft:leather_boots color=#FFFFFF"
+					#Offhand item spec.
+					#Format: '<item_id>' plus optional color tokens (DyeableLeatherItem only): 'color=#RRGGBB', 'color:0xRRGGBB'. Empty disables.
+					#Examples:
+					#- minecraft:shield
+					#- minecraft:totem_of_undying
+					#- minecraft:torch
+					offhand = ""
+
+				[factions.hotel.npc.loadout.weapons]
+					#Preferred vanilla/modded item ids for this faction to spawn with in MAIN HAND.
+					#Examples: 'minecraft:iron_sword', 'minecraft:bow', 'minecraft:crossbow'.
+					#If non-empty, NPCs will pick ONLY from this pool and will not be given TaCZ guns.
+					#NPCs do not require ammo for bows/crossbows (they behave like skeletons/pillagers).
+					preferredItemPool = []
+					#Preferred TaCZ gun ids for this faction (e.g. 'tacz:ak47').
+					#If non-empty, NPCs will pick from this pool (still obeys weaponRules allow/deny).
+					#If empty, NPCs fall back to a random allowed gun.
+					preferredGunPool = []
+
+			[factions.hotel.npc.spawn]
+				#If true, this faction can be selected for natural NPC spawns.
+				enabled = true
+				#Relative spawn weight for this faction.
+				#All enabled faction weights are summed to determine the biome spawn weight,
+				#and natural spawn groups will pick a faction using these relative weights.
+				#Range: 0 ~ 1000
+				weight = 5
+				#Per-faction spawn weight multiplier.
+				#EffectiveWeight = round(weight * weightMultiplier).
+				#Use this as a per-faction density dial.
+				#Range: 0.0 ~ 100.0
+				weightMultiplier = 1.0
+				#Minimum group size for this faction's natural spawns.
+				#The biome spawn entry is shared across factions; actual group size is derived
+				#from enabled factions for the biome.
+				#Range: 1 ~ 32
+				minGroupSize = 2
+				#Maximum group size for this faction's natural spawns.
+				#The biome spawn entry is shared across factions; actual group size is derived
+				#from enabled factions for the biome.
+				#Range: 1 ~ 32
+				maxGroupSize = 6
+				#Dimension whitelist for this faction's natural spawns.
+				#Entries are dimension ids, e.g. 'minecraft:overworld', 'minecraft:the_nether', 'minecraft:the_end'.
+				#Default is overworld-only.
+				dimensionAllowlist = ["minecraft:overworld"]
+				#Biome TAG allowlist for this faction's natural spawns.
+				#Entries must be biome tag ids, recommended format '#namespace:path' (the leading '#' is optional).
+				#If empty, all biomes are allowed unless denied by biomeTagDenylist.
+				#Defaults include '#minecraft:is_overworld' plus a handful of common vanilla tags as examples.
+				#Examples: '#minecraft:is_forest', '#minecraft:is_jungle', '#minecraft:is_desert', '#minecraft:is_lush_caves'.
+				biomeTagAllowlist = ["#minecraft:is_overworld", "#minecraft:is_forest", "#minecraft:is_jungle", "#minecraft:is_desert", "#minecraft:is_savanna", "#minecraft:is_taiga", "#minecraft:is_badlands", "#minecraft:is_mountain", "#minecraft:is_river", "#minecraft:is_ocean", "#minecraft:is_lush_caves", "#minecraft:is_dripstone_caves"]
+				#Biome TAG denylist for this faction's natural spawns.
+				#Defaults exclude the deep dark using tags for maximum mod compatibility.
+				#Entries must be biome tag ids, recommended format '#namespace:path' (the leading '#' is optional).
+				#Example: '#minecraft:is_deep_dark'.
+				biomeTagDenylist = ["#minecraft:is_deep_dark"]
+
+			[factions.hotel.npc.weaponRules]
+				#If enabled, NPC will never use guns whose TaCZ gun id is in the denylist (takes precedence over allowlist).
+				denylistEnabled = true
+				#TaCZ gun ids to block.
+				#Default blocks the RPG7 rocket launcher: 'tacz:rpg7'.
+				denylist = ["tacz:rpg7"]
+				#If enabled, NPC can only use guns whose TaCZ gun id is in the allowlist (denylist still applies).
+				allowlistEnabled = false
+				#TaCZ gun ids to allow, e.g. 'tacz:ak47'.
+				#Leave empty by default and enable allowlist only for strict servers.
+				allowlist = []
+
+			[factions.hotel.npc.tacz]
+				#Gun damage multiplier for Humanoid NPCs in this faction when they hurt an entity using TaCZ.
+				#1.0 = normal damage, 0.75 = 75% damage, 0.0 = no damage.
+				#This scales the damage at hit-time via TaCZ's EntityHurtByGunEvent.Pre and does NOT modify gun items,
+				#so dropped guns will still do normal player damage.
+				#Range: 0.0 ~ 1.0
+				damageMultiplier = 1.0
+				#Maximum shooting/engagement range (blocks).
+				#Range: 0.0 ~ 256.0
+				maxRange = 96.0
+				#If true, requires line-of-sight to shoot.
+				requireLineOfSight = true
+				#How long to keep pursuing after losing line-of-sight (ticks).
+				#Range: 0 ~ 400
+				maxLostSightTicks = 40
+				#Try to move closer until within this distance (blocks).
+				#Range: 0.0 ~ 256.0
+				approachRange = 32.0
+				#Extra buffer around approachRange to reduce jittery movement (blocks).
+				#Range: 0.0 ~ 64.0
+				approachRangeHysteresis = 7.5
+				#Movement speed multiplier while engaging with a gun.
+				#Range: 0.0 ~ 4.0
+				moveSpeed = 1.1
+				#Strafe speed while engaging (0 disables strafing).
+				#Range: 0.0 ~ 2.0
+				strafeSpeed = 0.65
+				#Cooldown after melee before resuming gun behavior (ticks).
+				#Range: 0 ~ 400
+				meleeRecoveryTicks = 15
+				#Required TaCZ aiming progress [0.0-1.0] before attempting to shoot.
+				#0.0 disables this check.
+				#Range: 0.0 ~ 1.0
+				requiredAimProgress = 0.35
+				#Random aim jitter (degrees) applied when firing TaCZ guns.
+				#0 = perfectly accurate. Higher values make NPCs miss more at range.
+				#This is applied as small random yaw/pitch offsets when calling TaCZ shoot().
+				#Range: 0.0 ~ 45.0
+				shotInaccuracyDegrees = 6.0
+				#Maximum continuous firing time (ticks) before forcing a short reposition.
+				#This prevents NPCs getting stuck endlessly shooting into cover.
+				#0 disables. Applies only while stationary and actively shooting.
+				#Range: 0 ~ 1200
+				maxSustainedFireTicks = 100
+				#How long (ticks) to focus on repositioning after maxSustainedFireTicks triggers.
+				#During this window, the NPC moves to a lateral offset and does not attempt to shoot.
+				#0 disables the pause (not recommended if maxSustainedFireTicks > 0).
+				#Range: 0 ~ 400
+				repositionAfterSustainedFireTicks = 40
+				#How often (ticks) the NPC attempts a gun action (shoot/reload/bolt/etc) while engaging.
+				#1 = every tick, 2 = every other tick, etc. Matches old-mod tuning.
+				#Range: 1 ~ 200
+				shootAttemptIntervalTicks = 1
+				#Minimum delay (ticks) applied after ANY successful TaCZ shot.
+				#This is a hard cap for fire rate and helps prevent close-range rapid-fire glitches.
+				#0 disables. Applied in addition to TaCZ native cooldowns (and combined with per-gun-type extra delays).
+				#Range: 0 ~ 200
+				minPostSuccessShotDelayTicks = 0
+
+				[factions.hotel.npc.tacz.delays]
+					#If true, applies extra delay ticks AFTER a successful TaCZ shot based on the gun index 'type'.
+					#This is the old-mod behavior used to slow down RPG/sniper style weapons.
+					#Disable to rely only on TaCZ's native cooldowns.
+					extraShotDelayEnabled = true
+					#Optional extra delay (ticks) added AFTER a successful shot, based on the TaCZ gun index 'type'.
+					#Format: 'type=ticks'. Defaults are old-mod proven values.
+					#Examples: 'rpg=200', 'launcher=200', 'sniper=80', 'shotgun=50'.
+					#NOTE: TaCZ uses multiple type strings (e.g. both 'rpg' and 'launcher'), so keeping both is intentional.
+					extraShotDelayTicksByGunType = ["rpg=200", "launcher=200", "sniper=80", "shotgun=50"]
+
+			[factions.hotel.npc.targeting]
+				#Enable per-faction targeting rules for humanoid NPCs.
+				enabled = true
+				#If true, this faction will retaliate when attacked by members of the SAME faction.
+				#If false (default), friendly-fire does not trigger retaliation/assist behavior.
+				retaliateOnFriendlyFire = false
+				#If false, TaCZ gun damage from this faction will NOT harm Humanoid NPCs of the same faction.
+				#This only affects TaCZ gun/bullet damage (EntityHurtByGunEvent); it does not change melee/bow/explosion damage.
+				allowSameFactionGunDamage = false
+				#Allowlist of entity types this faction can target.
+				#Entries support:
+				#- special token 'player' (targets any Player)
+				#- special token 'monster' (targets any Monster)
+				#- entity type id, e.g. 'minecraft:zombie'
+				#- tag reference, e.g. '#minecraft:skeletons'
+				allowlist = ["player"]
+				#Faction ids (paths) of humanoid NPC factions this faction will attack.
+				#This is evaluated only when the target is another Humanoid NPC.
+				#Default is: all other built-in factions (so factions are hostile to each other).
+				#Example: ["bravo", "charlie"]
+				#To disable inter-faction hostility for this faction, set this list to empty.
+				enemyFactions = ["alpha", "bravo", "charlie", "delta", "echo", "foxtrot", "golf", "india"]
+				#Denylist of entity types this faction will never target.
+				#Same formats as allowlist.
+				denylist = []
+
+			[factions.hotel.npc.nameplate]
+				#If true, NPCs will be given a custom name (their faction display name).
+				#This makes the name appear when hovered (Minecraft-style).
+				#If false (default), NPCs have no hover label for immersion.
+				enabled = false
+				#If true, NPC custom names are ALWAYS visible (not just on hover).
+				#Only applies when nameplate.enabled=true.
+				#This section is unrelated to TaCZ firing cadence.
+				visible = false
+
+			[factions.hotel.npc.loot]
+				#If enabled, this faction rolls and drops each configured loot entry on NPC death.
+				#Each entry drops a random amount between min and max (inclusive).
+				#Use min=0 to make an entry optional.
+				enabled = true
+
+				[factions.hotel.npc.loot.entry1]
+					#Item id to drop (e.g. 'minecraft:iron_ingot'). Empty disables this entry.
+					item = "minecraft:cherry_log"
+					#Minimum amount to drop (0-64).
+					#Range: 0 ~ 64
+					min = 1
+					#Maximum amount to drop (0-64).
+					#Range: 0 ~ 64
+					max = 8
+
+				[factions.hotel.npc.loot.entry2]
+					#Item id to drop (e.g. 'minecraft:iron_ingot'). Empty disables this entry.
+					item = "minecraft:coal"
+					#Minimum amount to drop (0-64).
+					#Range: 0 ~ 64
+					min = 0
+					#Maximum amount to drop (0-64).
+					#Range: 0 ~ 64
+					max = 8
+
+				[factions.hotel.npc.loot.entry3]
+					#Item id to drop (e.g. 'minecraft:iron_ingot'). Empty disables this entry.
+					item = "minecraft:iron_ingot"
+					#Minimum amount to drop (0-64).
+					#Range: 0 ~ 64
+					min = 0
+					#Maximum amount to drop (0-64).
+					#Range: 0 ~ 64
+					max = 4
+
+	[factions.india]
+		#Display name for this faction.
+		#Used in UI mods (e.g., Jade) and other UX surfaces; does not change the faction id.
+		displayName = "India"
+
+		[factions.india.npc]
+
+			[factions.india.npc.stats]
+				#Base max health.
+				#NOTE: Minecraft's vanilla MAX_HEALTH attribute clamps to 1024.0.
+				#Values above 1024 will be clamped in-game.
+				#Range: 1.0 ~ 1024.0
+				maxHealth = 40.0
+				#Base movement speed attribute.
+				#Range: 0.0 ~ 5.0
+				movementSpeed = 0.23
+				#Base melee attack damage.
+				#Range: 0.0 ~ 100000.0
+				attackDamage = 2.0
+				#Base armor points.
+				#Range: 0.0 ~ 100000.0
+				armor = 0.0
+				#Base follow range (also affects AI awareness).
+				#Range: 0.0 ~ 256.0
+				followRange = 32.0
+				#Base knockback resistance (0-1 typical).
+				#Range: 0.0 ~ 1.0
+				knockbackResistance = 0.0
+
+			[factions.india.npc.loadout]
+				#Enable per-faction spawn loadouts (armor + preferred weapons).
+				enabled = true
+
+				[factions.india.npc.loadout.armor]
+					#If true, overwrite any existing armor on spawn. If false, only fills empty slots.
+					force = false
+					#Helmet spec.
+					#Format: '<item_id>' plus optional color tokens (DyeableLeatherItem only): 'color=#RRGGBB', 'color:0xRRGGBB'. Empty disables.
+					#Examples:
+					#- minecraft:iron_helmet
+					#- minecraft:leather_helmet color=#F43040
+					helmet = "minecraft:leather_helmet color=#000000"
+					#Chestplate spec.
+					#Format: '<item_id>' plus optional color tokens (DyeableLeatherItem only): 'color=#RRGGBB', 'color:0xRRGGBB'. Empty disables.
+					chestplate = "minecraft:leather_chestplate color=#000000"
+					#Leggings spec.
+					#Format: '<item_id>' plus optional color tokens (DyeableLeatherItem only): 'color=#RRGGBB', 'color:0xRRGGBB'. Empty disables.
+					leggings = "minecraft:leather_leggings color=#000000"
+					#Boots spec.
+					#Format: '<item_id>' plus optional color tokens (DyeableLeatherItem only): 'color=#RRGGBB', 'color:0xRRGGBB'. Empty disables.
+					boots = "minecraft:leather_boots color=#000000"
+					#Offhand item spec.
+					#Format: '<item_id>' plus optional color tokens (DyeableLeatherItem only): 'color=#RRGGBB', 'color:0xRRGGBB'. Empty disables.
+					#Examples:
+					#- minecraft:shield
+					#- minecraft:totem_of_undying
+					#- minecraft:torch
+					offhand = ""
+
+				[factions.india.npc.loadout.weapons]
+					#Preferred vanilla/modded item ids for this faction to spawn with in MAIN HAND.
+					#Examples: 'minecraft:iron_sword', 'minecraft:bow', 'minecraft:crossbow'.
+					#If non-empty, NPCs will pick ONLY from this pool and will not be given TaCZ guns.
+					#NPCs do not require ammo for bows/crossbows (they behave like skeletons/pillagers).
+					preferredItemPool = []
+					#Preferred TaCZ gun ids for this faction (e.g. 'tacz:ak47').
+					#If non-empty, NPCs will pick from this pool (still obeys weaponRules allow/deny).
+					#If empty, NPCs fall back to a random allowed gun.
+					preferredGunPool = []
+
+			[factions.india.npc.spawn]
+				#If true, this faction can be selected for natural NPC spawns.
+				enabled = true
+				#Relative spawn weight for this faction.
+				#All enabled faction weights are summed to determine the biome spawn weight,
+				#and natural spawn groups will pick a faction using these relative weights.
+				#Range: 0 ~ 1000
+				weight = 5
+				#Per-faction spawn weight multiplier.
+				#EffectiveWeight = round(weight * weightMultiplier).
+				#Use this as a per-faction density dial.
+				#Range: 0.0 ~ 100.0
+				weightMultiplier = 1.0
+				#Minimum group size for this faction's natural spawns.
+				#The biome spawn entry is shared across factions; actual group size is derived
+				#from enabled factions for the biome.
+				#Range: 1 ~ 32
+				minGroupSize = 2
+				#Maximum group size for this faction's natural spawns.
+				#The biome spawn entry is shared across factions; actual group size is derived
+				#from enabled factions for the biome.
+				#Range: 1 ~ 32
+				maxGroupSize = 6
+				#Dimension whitelist for this faction's natural spawns.
+				#Entries are dimension ids, e.g. 'minecraft:overworld', 'minecraft:the_nether', 'minecraft:the_end'.
+				#Default is overworld-only.
+				dimensionAllowlist = ["minecraft:overworld"]
+				#Biome TAG allowlist for this faction's natural spawns.
+				#Entries must be biome tag ids, recommended format '#namespace:path' (the leading '#' is optional).
+				#If empty, all biomes are allowed unless denied by biomeTagDenylist.
+				#Defaults include '#minecraft:is_overworld' plus a handful of common vanilla tags as examples.
+				#Examples: '#minecraft:is_forest', '#minecraft:is_jungle', '#minecraft:is_desert', '#minecraft:is_lush_caves'.
+				biomeTagAllowlist = ["#minecraft:is_overworld", "#minecraft:is_forest", "#minecraft:is_jungle", "#minecraft:is_desert", "#minecraft:is_savanna", "#minecraft:is_taiga", "#minecraft:is_badlands", "#minecraft:is_mountain", "#minecraft:is_river", "#minecraft:is_ocean", "#minecraft:is_lush_caves", "#minecraft:is_dripstone_caves"]
+				#Biome TAG denylist for this faction's natural spawns.
+				#Defaults exclude the deep dark using tags for maximum mod compatibility.
+				#Entries must be biome tag ids, recommended format '#namespace:path' (the leading '#' is optional).
+				#Example: '#minecraft:is_deep_dark'.
+				biomeTagDenylist = ["#minecraft:is_deep_dark"]
+
+			[factions.india.npc.weaponRules]
+				#If enabled, NPC will never use guns whose TaCZ gun id is in the denylist (takes precedence over allowlist).
+				denylistEnabled = true
+				#TaCZ gun ids to block.
+				#Default blocks the RPG7 rocket launcher: 'tacz:rpg7'.
+				denylist = ["tacz:rpg7"]
+				#If enabled, NPC can only use guns whose TaCZ gun id is in the allowlist (denylist still applies).
+				allowlistEnabled = false
+				#TaCZ gun ids to allow, e.g. 'tacz:ak47'.
+				#Leave empty by default and enable allowlist only for strict servers.
+				allowlist = []
+
+			[factions.india.npc.tacz]
+				#Gun damage multiplier for Humanoid NPCs in this faction when they hurt an entity using TaCZ.
+				#1.0 = normal damage, 0.75 = 75% damage, 0.0 = no damage.
+				#This scales the damage at hit-time via TaCZ's EntityHurtByGunEvent.Pre and does NOT modify gun items,
+				#so dropped guns will still do normal player damage.
+				#Range: 0.0 ~ 1.0
+				damageMultiplier = 1.0
+				#Maximum shooting/engagement range (blocks).
+				#Range: 0.0 ~ 256.0
+				maxRange = 96.0
+				#If true, requires line-of-sight to shoot.
+				requireLineOfSight = true
+				#How long to keep pursuing after losing line-of-sight (ticks).
+				#Range: 0 ~ 400
+				maxLostSightTicks = 40
+				#Try to move closer until within this distance (blocks).
+				#Range: 0.0 ~ 256.0
+				approachRange = 32.0
+				#Extra buffer around approachRange to reduce jittery movement (blocks).
+				#Range: 0.0 ~ 64.0
+				approachRangeHysteresis = 7.5
+				#Movement speed multiplier while engaging with a gun.
+				#Range: 0.0 ~ 4.0
+				moveSpeed = 1.1
+				#Strafe speed while engaging (0 disables strafing).
+				#Range: 0.0 ~ 2.0
+				strafeSpeed = 0.65
+				#Cooldown after melee before resuming gun behavior (ticks).
+				#Range: 0 ~ 400
+				meleeRecoveryTicks = 15
+				#Required TaCZ aiming progress [0.0-1.0] before attempting to shoot.
+				#0.0 disables this check.
+				#Range: 0.0 ~ 1.0
+				requiredAimProgress = 0.35
+				#Random aim jitter (degrees) applied when firing TaCZ guns.
+				#0 = perfectly accurate. Higher values make NPCs miss more at range.
+				#This is applied as small random yaw/pitch offsets when calling TaCZ shoot().
+				#Range: 0.0 ~ 45.0
+				shotInaccuracyDegrees = 6.0
+				#Maximum continuous firing time (ticks) before forcing a short reposition.
+				#This prevents NPCs getting stuck endlessly shooting into cover.
+				#0 disables. Applies only while stationary and actively shooting.
+				#Range: 0 ~ 1200
+				maxSustainedFireTicks = 100
+				#How long (ticks) to focus on repositioning after maxSustainedFireTicks triggers.
+				#During this window, the NPC moves to a lateral offset and does not attempt to shoot.
+				#0 disables the pause (not recommended if maxSustainedFireTicks > 0).
+				#Range: 0 ~ 400
+				repositionAfterSustainedFireTicks = 40
+				#How often (ticks) the NPC attempts a gun action (shoot/reload/bolt/etc) while engaging.
+				#1 = every tick, 2 = every other tick, etc. Matches old-mod tuning.
+				#Range: 1 ~ 200
+				shootAttemptIntervalTicks = 1
+				#Minimum delay (ticks) applied after ANY successful TaCZ shot.
+				#This is a hard cap for fire rate and helps prevent close-range rapid-fire glitches.
+				#0 disables. Applied in addition to TaCZ native cooldowns (and combined with per-gun-type extra delays).
+				#Range: 0 ~ 200
+				minPostSuccessShotDelayTicks = 0
+
+				[factions.india.npc.tacz.delays]
+					#If true, applies extra delay ticks AFTER a successful TaCZ shot based on the gun index 'type'.
+					#This is the old-mod behavior used to slow down RPG/sniper style weapons.
+					#Disable to rely only on TaCZ's native cooldowns.
+					extraShotDelayEnabled = true
+					#Optional extra delay (ticks) added AFTER a successful shot, based on the TaCZ gun index 'type'.
+					#Format: 'type=ticks'. Defaults are old-mod proven values.
+					#Examples: 'rpg=200', 'launcher=200', 'sniper=80', 'shotgun=50'.
+					#NOTE: TaCZ uses multiple type strings (e.g. both 'rpg' and 'launcher'), so keeping both is intentional.
+					extraShotDelayTicksByGunType = ["rpg=200", "launcher=200", "sniper=80", "shotgun=50"]
+
+			[factions.india.npc.targeting]
+				#Enable per-faction targeting rules for humanoid NPCs.
+				enabled = true
+				#If true, this faction will retaliate when attacked by members of the SAME faction.
+				#If false (default), friendly-fire does not trigger retaliation/assist behavior.
+				retaliateOnFriendlyFire = false
+				#If false, TaCZ gun damage from this faction will NOT harm Humanoid NPCs of the same faction.
+				#This only affects TaCZ gun/bullet damage (EntityHurtByGunEvent); it does not change melee/bow/explosion damage.
+				allowSameFactionGunDamage = false
+				#Allowlist of entity types this faction can target.
+				#Entries support:
+				#- special token 'player' (targets any Player)
+				#- special token 'monster' (targets any Monster)
+				#- entity type id, e.g. 'minecraft:zombie'
+				#- tag reference, e.g. '#minecraft:skeletons'
+				allowlist = ["player"]
+				#Faction ids (paths) of humanoid NPC factions this faction will attack.
+				#This is evaluated only when the target is another Humanoid NPC.
+				#Default is: all other built-in factions (so factions are hostile to each other).
+				#Example: ["bravo", "charlie"]
+				#To disable inter-faction hostility for this faction, set this list to empty.
+				enemyFactions = ["alpha", "bravo", "charlie", "delta", "echo", "foxtrot", "golf", "hotel"]
+				#Denylist of entity types this faction will never target.
+				#Same formats as allowlist.
+				denylist = []
+
+			[factions.india.npc.nameplate]
+				#If true, NPCs will be given a custom name (their faction display name).
+				#This makes the name appear when hovered (Minecraft-style).
+				#If false (default), NPCs have no hover label for immersion.
+				enabled = false
+				#If true, NPC custom names are ALWAYS visible (not just on hover).
+				#Only applies when nameplate.enabled=true.
+				#This section is unrelated to TaCZ firing cadence.
+				visible = false
+
+			[factions.india.npc.loot]
+				#If enabled, this faction rolls and drops each configured loot entry on NPC death.
+				#Each entry drops a random amount between min and max (inclusive).
+				#Use min=0 to make an entry optional.
+				enabled = true
+
+				[factions.india.npc.loot.entry1]
+					#Item id to drop (e.g. 'minecraft:iron_ingot'). Empty disables this entry.
+					item = "minecraft:oak_log"
+					#Minimum amount to drop (0-64).
+					#Range: 0 ~ 64
+					min = 1
+					#Maximum amount to drop (0-64).
+					#Range: 0 ~ 64
+					max = 8
+
+				[factions.india.npc.loot.entry2]
+					#Item id to drop (e.g. 'minecraft:iron_ingot'). Empty disables this entry.
+					item = "minecraft:emerald"
+					#Minimum amount to drop (0-64).
+					#Range: 0 ~ 64
+					min = 0
+					#Maximum amount to drop (0-64).
+					#Range: 0 ~ 64
+					max = 1
+
+				[factions.india.npc.loot.entry3]
+					#Item id to drop (e.g. 'minecraft:iron_ingot'). Empty disables this entry.
+					item = "minecraft:coal"
+					#Minimum amount to drop (0-64).
+					#Range: 0 ~ 64
+					min = 0
+					#Maximum amount to drop (0-64).
+					#Range: 0 ~ 64
+					max = 8
+
+[features]
+
+	[features.loadoutToken]
+		#If true, the Loadout Token item is visible in the creative tab, craftable, and functional.
+		#If false, the recipe is disabled and the token does nothing (existing items become inert).
+		enabled = true
+
+	[features.starterLoadout]
+		#If true, players receive a starter loadout the first time they join a world.
+		#This only adds items; it does not clear/replace inventories.
+		#The granted flag is stored in player persistent data (per-world).
+		enabled = true
+		#Starter loadout entries.
+		#Supported formats:
+		#- 'item=<namespace:id>; count=<n>; nbt=<SNBT>'
+		#- 'taczGun=<namespace:id>; fireMode=<semi|auto|burst>; count=<n>' (creates tacz:modern_kinetic_gun with IGun gunId/displayId + fire mode)
+		#- 'taczAmmo=<namespace:id>; count=<n>' (creates tacz:ammo with IAmmo ammoId)
+		#Notes:
+		#- 'fireMode' is optional; if omitted, we pick a supported non-UNKNOWN mode.
+		#- You can also provide a plain '<namespace:id>' as shorthand for 'item=...'.
+		#Examples:
+		#- item=minecraft:bread; count=20
+		#- taczGun=tacz:glock_17; fireMode=semi; count=1
+		#- taczAmmo=tacz:9mm; count=30
+		items = ["taczGun=tacz:glock_17; fireMode=semi; count=1", "taczAmmo=tacz:9mm; count=30", "item=minecraft:bread; count=20", "item=minecraft:torch; count=32", "item=project_tacz:loadout_token; count=1"]
+		#If true, logs starter loadout grants (server-side).
+		debugLog = false
+

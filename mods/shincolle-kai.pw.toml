@@ -1,0 +1,13 @@
+name = "ShinColle-kai"
+filename = "shincolle-kai-1.20.1-1.3.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "102965c0a094e868c844e3f2f04663188fbe81f7"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10029875
+project-id = 1683061

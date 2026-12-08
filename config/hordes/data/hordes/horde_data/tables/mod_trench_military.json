@@ -1,0 +1,123 @@
+[
+  {
+    "entity": "scgextra:fac_bluecoat",
+    "weight": 34,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:fac_trencher",
+    "weight": 34,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:scout",
+    "weight": 26,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:tallman",
+    "weight": 24,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "scguns:trauma_unit",
+    "weight": 22,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:fac_trench_goblin",
+    "weight": 28,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:fac_trench_sniper",
+    "weight": 22,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "scguns:dissident",
+    "weight": 22,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "scguns:adjudicator",
+    "weight": 20,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "scguns:subjugator",
+    "weight": 18,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:fac_shovel_knight",
+    "weight": 20,
+    "first_day": 48,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:fac_tank_buster",
+    "weight": 18,
+    "first_day": 48,
+    "last_day": 0
+  },
+  {
+    "entity": "scguns:praetor",
+    "weight": 10,
+    "first_day": 108,
+    "last_day": 0,
+    "max_spawns": 3
+  },
+  {
+    "entity": "scgextra:fac_commissar",
+    "weight": 8,
+    "first_day": 139,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "scgextra:head_hunter",
+    "weight": 6,
+    "first_day": 161,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "scgextra:oppressor",
+    "weight": 6,
+    "first_day": 161,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "scgextra:fac_lion",
+    "weight": 4,
+    "first_day": 283,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "scgextra:fac_walker",
+    "weight": 3,
+    "first_day": 332,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "scgextra:fac_tank",
+    "weight": 2,
+    "first_day": 516,
+    "last_day": 0,
+    "max_spawns": 1
+  }
+]

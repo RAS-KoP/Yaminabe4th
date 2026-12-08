@@ -1,0 +1,114 @@
+[
+  {
+    "entity": "scgextra:wrecker_blue",
+    "weight": 32,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:wrecker_green",
+    "weight": 32,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:wrecker_helicube",
+    "weight": 28,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:wrecker_turret_gunner",
+    "weight": 22,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "superbwarfare:senpai",
+    "weight": 12,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:wrecker_red",
+    "weight": 32,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:spring_junkie",
+    "weight": 24,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "scguns:trauma_unit",
+    "weight": 18,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:arc_psycho",
+    "weight": 22,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:inflicted_wolf",
+    "weight": 22,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:inflicted_boar",
+    "weight": 20,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "scguns:dissident",
+    "weight": 18,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "scguns:blunderer",
+    "weight": 16,
+    "first_day": 48,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:wrecker_biker",
+    "weight": 18,
+    "first_day": 72,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:mutant_bat",
+    "weight": 8,
+    "first_day": 139,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "scgextra:big_lump",
+    "weight": 6,
+    "first_day": 185,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "scgextra:wrecker_jumbo",
+    "weight": 3,
+    "first_day": 428,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "scgextra:wrecker_dozer",
+    "weight": 2,
+    "first_day": 516,
+    "last_day": 0,
+    "max_spawns": 1
+  }
+]

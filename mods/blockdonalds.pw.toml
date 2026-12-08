@@ -1,0 +1,13 @@
+name = "BlockDonald's"
+filename = "blockdonalds-0.2.1-1.20.1-forge.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "d49a327bc99e7e36c29d0c9454059e44b662b36d"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8280002
+project-id = 1346898

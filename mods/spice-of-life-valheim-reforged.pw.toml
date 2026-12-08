@@ -1,0 +1,13 @@
+name = "Spice of Life: Valheim Reforged"
+filename = "sol_valheim_reforged-1.1.7-forge-1.20.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "f400a64893362db21c58b617eadd35aa5f070c91"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8482310
+project-id = 1257571

@@ -1,0 +1,134 @@
+[
+  {
+    "entity": "goety:maverick",
+    "weight": 28,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:reprobate",
+    "weight": 26,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "earthmobsmod:viler_witch",
+    "weight": 24,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:warlock",
+    "weight": 24,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:damned",
+    "weight": 20,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:heretic",
+    "weight": 28,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:goresayer",
+    "weight": 20,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:sorcerer",
+    "weight": 18,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:wraith",
+    "weight": 18,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:envioker",
+    "weight": 16,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:prophet_echo",
+    "weight": 16,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "grimoireofgaia:deathword",
+    "weight": 16,
+    "first_day": 40,
+    "last_day": 0
+  },
+  {
+    "entity": "grimoireofgaia:succubus",
+    "weight": 16,
+    "first_day": 48,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:shadow",
+    "weight": 12,
+    "first_day": 48,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:necromancer",
+    "weight": 12,
+    "first_day": 72,
+    "last_day": 0
+  },
+  {
+    "entity": "grimoireofgaia:banshee",
+    "weight": 10,
+    "first_day": 98,
+    "last_day": 0,
+    "max_spawns": 3
+  },
+  {
+    "entity": "grimoireofgaia:flesh_lich",
+    "weight": 8,
+    "first_day": 108,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "goety:crone",
+    "weight": 5,
+    "first_day": 173,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "goety:heresiarch",
+    "weight": 5,
+    "first_day": 173,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "goety:wither_necromancer",
+    "weight": 2,
+    "first_day": 315,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "goety:apostle",
+    "weight": 1,
+    "first_day": 493,
+    "last_day": 0,
+    "max_spawns": 1
+  }
+]

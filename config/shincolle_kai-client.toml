@@ -1,0 +1,7 @@
+
+[updateNotification]
+	#Show a chat notice when Forge detects a newer ShinColle-kai version.
+	enabled = true
+	#Launch numbers on which to show a notice for the same detected version.
+	notifyOnLaunches = [1, 2, 4, 8, 16]
+

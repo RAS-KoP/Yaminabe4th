@@ -1,0 +1,191 @@
+[
+  {
+    "entity": "iceandfire:myrmex_swarmer",
+    "weight": 32,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:web_spider",
+    "weight": 28,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "iceandfire:myrmex_worker",
+    "weight": 28,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "scguns:swarm",
+    "weight": 28,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:icy_spider",
+    "weight": 26,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:fly_night",
+    "weight": 26,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "opposing_force:umber_spider",
+    "weight": 26,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:maggot_night",
+    "weight": 24,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:mosquito",
+    "weight": 24,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:worm_night",
+    "weight": 24,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "opposing_force:emeraldfish",
+    "weight": 24,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "opposing_force:slug",
+    "weight": 24,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "opposing_force:whizz",
+    "weight": 24,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:brainmite_night",
+    "weight": 22,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:burst_worm",
+    "weight": 22,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:parasite",
+    "weight": 22,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "scguns:hive",
+    "weight": 22,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "earthmobsmod:bone_spider",
+    "weight": 26,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:bone_spider",
+    "weight": 24,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:nitro_beetle",
+    "weight": 20,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "iceandfire:myrmex_soldier",
+    "weight": 22,
+    "first_day": 40,
+    "last_day": 0
+  },
+  {
+    "entity": "grimoireofgaia:arachne",
+    "weight": 18,
+    "first_day": 40,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:cave_maggot",
+    "weight": 10,
+    "first_day": 48,
+    "last_day": 0,
+    "max_spawns": 3
+  },
+  {
+    "entity": "iceandfire:dread_scuttler",
+    "weight": 18,
+    "first_day": 63,
+    "last_day": 0
+  },
+  {
+    "entity": "iceandfire:deathworm",
+    "weight": 14,
+    "first_day": 63,
+    "last_day": 0
+  },
+  {
+    "entity": "opposing_force:ladybug",
+    "weight": 14,
+    "first_day": 72,
+    "last_day": 0
+  },
+  {
+    "entity": "macabre:meetle_night",
+    "weight": 12,
+    "first_day": 72,
+    "last_day": 0
+  },
+  {
+    "entity": "iceandfire:myrmex_royal",
+    "weight": 14,
+    "first_day": 80,
+    "last_day": 0
+  },
+  {
+    "entity": "iceandfire:myrmex_sentinel",
+    "weight": 12,
+    "first_day": 98,
+    "last_day": 0
+  },
+  {
+    "entity": "goety:brood_mother",
+    "weight": 6,
+    "first_day": 128,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "iceandfire:myrmex_queen",
+    "weight": 4,
+    "first_day": 197,
+    "last_day": 0,
+    "max_spawns": 1
+  }
+]

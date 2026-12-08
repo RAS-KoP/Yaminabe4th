@@ -1,0 +1,331 @@
+[
+  {
+    "entity": "scgextra:fac_bluecoat",
+    "weight": 24,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:fac_trencher",
+    "weight": 24,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:cog_venator",
+    "weight": 22,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:scout",
+    "weight": 20,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:wrecker_helicube",
+    "weight": 20,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:fish_folk",
+    "weight": 18,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "minecraft:skeleton",
+    "weight": 16,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "scguns:cog_minion",
+    "weight": 24,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:wrecker_blue",
+    "weight": 22,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:wrecker_green",
+    "weight": 22,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:wrecker_red",
+    "weight": 22,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "scguns:hornlin",
+    "weight": 20,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:cog_bombardier",
+    "weight": 18,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "scguns:sky_carrier",
+    "weight": 18,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "scguns:sulfurhead",
+    "weight": 18,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "scguns:trauma_unit",
+    "weight": 18,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "superbwarfare:senpai",
+    "weight": 10,
+    "first_day": 12,
+    "last_day": 0
+  },
+  {
+    "entity": "minecraft:pillager",
+    "weight": 18,
+    "first_day": 19,
+    "last_day": 0
+  },
+  {
+    "entity": "scguns:cog_knight",
+    "weight": 20,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "scguns:dissident",
+    "weight": 20,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:fac_trench_sniper",
+    "weight": 18,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "scguns:adjudicator",
+    "weight": 18,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:arc_psycho",
+    "weight": 16,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:copper_knight",
+    "weight": 16,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "scguns:subjugator",
+    "weight": 16,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "minecraft:creeper",
+    "weight": 14,
+    "first_day": 26,
+    "last_day": 0
+  },
+  {
+    "entity": "minecraft:vindicator",
+    "weight": 14,
+    "first_day": 40,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:fac_shovel_knight",
+    "weight": 16,
+    "first_day": 48,
+    "last_day": 0
+  },
+  {
+    "entity": "scguns:blunderer",
+    "weight": 16,
+    "first_day": 48,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:fac_tank_buster",
+    "weight": 14,
+    "first_day": 48,
+    "last_day": 0
+  },
+  {
+    "entity": "minecraft:blaze",
+    "weight": 12,
+    "first_day": 48,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:wrecker_biker",
+    "weight": 16,
+    "first_day": 72,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:asghar_flamer",
+    "weight": 14,
+    "first_day": 72,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:cog_trenchbleeder",
+    "weight": 12,
+    "first_day": 72,
+    "last_day": 0
+  },
+  {
+    "entity": "scgextra:scrap_guard",
+    "weight": 12,
+    "first_day": 72,
+    "last_day": 0
+  },
+  {
+    "entity": "scguns:praetor",
+    "weight": 8,
+    "first_day": 108,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "minecraft:ravager",
+    "weight": 4,
+    "first_day": 128,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "shincolle_kai:destroyer_akatsuki_mob",
+    "weight": 4,
+    "first_day": 128,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "scgextra:fac_commissar",
+    "weight": 6,
+    "first_day": 139,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "shincolle_kai:destroyer_shimakaze_mob",
+    "weight": 4,
+    "first_day": 150,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "scgextra:drone",
+    "weight": 5,
+    "first_day": 161,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "scgextra:head_hunter",
+    "weight": 5,
+    "first_day": 161,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "scgextra:oppressor",
+    "weight": 5,
+    "first_day": 161,
+    "last_day": 0,
+    "max_spawns": 2
+  },
+  {
+    "entity": "shincolle_kai:cl_tenryuu_mob",
+    "weight": 3,
+    "first_day": 224,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "scgextra:cog_devastator",
+    "weight": 2,
+    "first_day": 332,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "scgextra:fac_walker",
+    "weight": 2,
+    "first_day": 332,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "goety:hostile_redstone_golem",
+    "weight": 2,
+    "first_day": 369,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "scgextra:wrecker_jumbo",
+    "weight": 2,
+    "first_day": 428,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "scgextra:fac_tank",
+    "weight": 1,
+    "first_day": 516,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "scgextra:wrecker_dozer",
+    "weight": 1,
+    "first_day": 516,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "scgextra:cog_juggernaut",
+    "weight": 1,
+    "first_day": 735,
+    "last_day": 0,
+    "max_spawns": 1
+  },
+  {
+    "entity": "scguns:scamp_tank",
+    "weight": 1,
+    "first_day": 735,
+    "last_day": 0,
+    "max_spawns": 1
+  }
+]

@@ -1,0 +1,86 @@
+#enables alert ability, aggroing nearby mobs to the their targets
+enableAbilityAlert = true
+#enables flare ability, summoning 3 infantry mobs
+enableAbilityFlare = true
+#enables dig ability, allowing mobs to destroy dirt like blocks
+enableAbilityDig = true
+#enables the Weakness Exposed effect: enemies are stunned and take double damage
+enableAbilityWeakness = true
+#enables bulletproof capabilities, enables certain mobs to have bulletproof parts
+enableAbilityBulletproof = true
+#enables bad aim state, certain mobs will fire guns with bad aim at the start but improves over time
+enableAbilityBadAim = true
+#enables warning state, flash of light appears before a massive attack. disabling would just remove the flash.
+#REQUIRES GAME RESTART
+enableAbilityWarning = true
+#range for how far are mobs aggroed
+#Range: 1 ~ 100
+abilityAlertRange = 64
+#alert ability cooldown in seconds
+#Range: 1 ~ 1000
+abilityAlertCooldown = 10
+#flare ability cooldown in ticks
+#Range: 1 ~ 1000
+abilityFlareCharge = 40
+#flare ability cooldown in seconds
+#Range: 1 ~ 1000
+abilityFlareCooldown = 10
+#weakness exposed state duration in ticks
+#Range: 1 ~ 10000
+abilityWeaknessDuration = 100
+#weakness exposed state cooldown in ticks
+#Range: 1 ~ 10000
+abilityWeaknessCooldown = 200
+#amount of headshots needed to trigger weakness exposed state
+#Range: 1 ~ 100
+abilityWeaknessHeadshots = 5
+#weakness exposed state incoming damage multiplier
+#Range: 0.1 ~ 100.0
+abilityWeaknessMult = 2.0
+#percent threshold before weakness exposed is allowed to be triggered
+#Range: 1.0 ~ 100.0
+abilityWeaknessHealthThreshold = 100.0
+#spawn weight for the warzone biome
+#Range: 1 ~ 1000
+warzoneSpawnWeight = 10
+#minimum spawn temperature for the warzone biome,
+#Temperature: Determines if the biome is cold or hot, -1.0(Frozen) to 1.0(HOT)
+#
+#Range: -1.0 ~ 1.0
+warzoneSpawnMinimumTemperature = -1.0
+#maximum spawn temperature for the warzone biome
+#Range: -1.0 ~ 1.0
+warzoneSpawnMaximumTemperature = 1.0
+#minimum spawn humidity for the warzone biome
+#Humidity: WET OR DRY, -1.0(desert, snowy biomes, etc) to 1.0(jungle, swamp etc)
+#
+#Range: -1.0 ~ 1.0
+warzoneSpawnMinimumHumidity = -1.0
+#maximum spawn humidity for the warzone biome
+#Range: -1.0 ~ 1.0
+warzoneSpawnMaximumHumidity = 1.0
+#minimum spawn continentalness for the warzone biome
+#Continentalness: if it is closer to(even inside) or further than the ocean, -1.0(in ocean) to 1.0(deep in land)
+#
+#Range: -1.0 ~ 1.0
+warzoneSpawnMinimumContinentalness = -0.11
+#maximum spawn continentalness for the warzone biome
+#Range: -1.0 ~ 1.0
+warzoneSpawnMaximumContinentalness = 1.0
+#minimum spawn erosion for the warzone biome
+#Erosion: flatness, -1.0(not flat) to 1.0(very flat)
+#
+#Range: -1.0 ~ 1.0
+warzoneSpawnMinimumErosion = 0.45
+#maximum spawn erosion for the warzone biome
+#Range: -1.0 ~ 1.0
+warzoneSpawnMaximumErosion = 1.0
+#    minimum spawn weirdness for the warzone biome
+#    Weirdness: how weird a biome is, -1.0(not weird) to 1.0 (very weird)
+#
+#Range: -1.0 ~ 1.0
+warzoneSpawnMinimumWeirdness = -1.0
+#maximum spawn weirdness for the warzone biome
+#Range: -1.0 ~ 1.0
+warzoneSpawnMaximumWeirdness = 1.0
+

@@ -1,0 +1,13 @@
+name = "Gensokyo Delight ~ Youkais' Feasts"
+filename = "youkaisfeasts-0.5.2.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "d41bb199dde663ce95d07c03e8959c2b38da923e"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9285772
+project-id = 1309991
