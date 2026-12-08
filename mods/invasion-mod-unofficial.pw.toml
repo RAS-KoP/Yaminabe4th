@@ -1,13 +1,13 @@
 name = "Invasion-Mod (Fork)"
-filename = "invasion-4.7.1-1.20.1forge-neoforge.jar"
+filename = "invasion-4.7.2-1.20.1forge-neoforge.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "63812e67cf5d12f2bc0d08c4f79b65c6103c4276"
+hash = "8c5de9cb7b5da094c955d581de72607010d9311a"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 9973689
+file-id = 10067891
 project-id = 1628663
